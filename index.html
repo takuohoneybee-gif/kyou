@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>バッグ・アリーナ v36</title>
+<title>バッグ・アリーナ v37</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -242,7 +242,7 @@ button.on{outline:2px solid var(--acc)}
 <script>
 {
 // バージョン：更新するたびにここを上げる。ホストと参加者で違うと入室できない
-const VERSION='v36',VERSION_DATE='2026-12-01';
+const VERSION='v37',VERSION_DATE='2026-12-01';
 const GW=6,GH=4,MAXR=15,STORE=8;
 // バトルの再生速度（シミュレーション時間に対する倍率）
 const SPEEDS=[[0.5,'ゆっくり'],[0.75,'ふつう'],[1.5,'はやい']],SPEED_DEF=0.75;
@@ -252,7 +252,7 @@ const BOSSES={
  hydra:{n:'毒竜ヒドラ',hp:225,cd:1.7,d:[5,8],onHitPoi:1,every:7,sp:'breath',spv:3,txt:'噛みつきで毒を与え、7秒ごとに全員へ毒の息。解毒草や盾が有効'},
  lich:{n:'死霊術師リッチ',hp:310,cd:2.1,d:[7,11],every:9,sp:'drain',spv:16,txt:'9秒ごとに、一番HPの高い相手から生命を吸い取って回復する。短期決戦が有効'},
 };
-const RAID={time:40000,lives:5,stun:2000,roundUp:.15,hpK:2.5,nExp:1.6,solo:2.5,soloDmg:1.4,dmgBase:.5,dmgPer:.15};
+const RAID={time:40000,lives:6,stun:2000,roundUp:.15,hpK:2.5,nExp:1.6,maxR:24,treasure:15,stageHp:[.7,.85,1],solo:2.5,soloDmg:1.4,dmgBase:.5,dmgPer:.15};
 // 作戦：買い物中に選び、バトル開始時に全員へ公開。big は3人以上のときだけ選べる
 const STRATS={
  none:{n:'なし',txt:'特別な効果はありません'},
@@ -636,7 +636,22 @@ function broadcast(m){for(const id in conns){const c=conns[id];if(c.open)c.send(
 const pub=()=>H.players.map(p=>({id:p.id,name:p.name,lives:Math.max(0,p.lives),bot:!!p.bot,rd:!!p.ready}));
 const humans=()=>H.players.filter(p=>!p.bot&&p.lives>0&&p.online!==false);
 function hLobby(){broadcast({t:'lobby',players:pub(),code:S.code,shopTime:H.shopTime,speed:H.speed,mode:H.mode||'pvp',boss:H.bossPick||'random'})}
-const raidPub=()=>H.mode==='raid'?{key:H.bossKey,name:BOSSES[H.bossKey].n,hp:H.bossHp,max:H.bossMax}:null;
+const raidPub=()=>H.mode==='raid'?{key:H.bossKey,name:BOSSES[H.bossKey].n,hp:H.bossHp,max:H.bossMax,stage:H.stage+1,total:H.chain.length}:null;
+// 連戦：今の段階のボスをセット（後のボスほどHPが多い）
+function setBoss(){const n=H.players.length;H.bossKey=H.chain[H.stage];H.bossMax=Math.round(BOSSES[H.bossKey].hp*RAID.hpK*Math.pow(n,RAID.nExp)*(n===1?RAID.solo:1)*(RAID.stageHp[H.stage]||1));H.bossHp=H.bossMax}
+const raidOver=()=>{const killed=H.stage+(H.bossHp<=0?1:0);H.phase='over';broadcast({t:'over',players:pub(),raid:{win:killed>=H.chain.length,killed,round:H.round,...raidPub(),stats:H.raidStats,tre:H.tre}})};
+// 分け前争い：ボスを倒したら、生き残っている味方どうしで宝を奪い合う（ライフは減らない）
+function hTreasure(){const al=H.players.filter(p=>p.lives>0),last=H.stage>=H.chain.length-1,g=last?0:RAID.treasure;
+ const after=()=>{if(last||H.round>=RAID.maxR)return raidOver();H.stage++;setBoss();H.round++;hShop()};
+ if(!al.length)return raidOver();
+ H.phase='battle';H.bseq=(H.bseq||0)+1;
+ const strats=al.map(p=>okStrat(p.strat||'none',al.length>=3)),r=simulate(al.map(p=>p.bag),(Math.random()*4294967296)>>>0,H.round,strats);
+ recordGrowth(al,r.ev);const win=al.filter((p,i)=>r.place[i]===1);win.forEach(p=>{H.tre[p.id]=(H.tre[p.id]||0)+1;if(p.bot)p.bs.gold+=g});
+ al.forEach((p,i)=>{if(p.bot&&r.steal[i])p.bs.gold+=r.steal[i]});
+ const match={treasure:true,gold:g,last,ids:al.map(p=>p.id),bags:al.map(p=>p.bag),strats,ev:r.ev,place:r.place,dur:r.dur,win:win.map(p=>p.id)};
+ broadcast({t:'battle',round:H.round,seq:H.bseq,match,speed:H.speed,players:pub(),raid:raidPub()});
+ H.players.forEach(p=>p.watched=false);H.early=false;H.next=()=>{if(H.phase==='battle')after()};
+ clearTimeout(H.timer);H.timer=setTimeout(H.next,r.dur/H.speed+CONFIRM_MAX)}
 // 成長の正式な記録はホストが持つ（参加者の申告は使わない）
 function applyGrowth(p){const g=(H.growth||{})[p.id]||{};p.bag.forEach(it=>{const r=g[it.uid];it.xp=r?r.xp:0;it.kills=r?r.kills:0;it.grow=growOf(it.key,it.xp,it.kills)})}
 function recordGrowth(al,ev){H.growth=H.growth||{};al.forEach((p,i)=>{const g=H.growth[p.id]=H.growth[p.id]||{};
@@ -644,7 +659,8 @@ function recordGrowth(al,ev){H.growth=H.growth||{};al.forEach((p,i)=>{const g=H.
   p.bag.forEach(it=>{const d=ITEMS[it.key];if(!d.grow)return;const r=g[it.uid]=g[it.uid]||{xp:0,kills:0};r.xp+=ev.filter(e=>e.e==='hit'&&e.side===i&&e.uid===it.uid).length;r.kills+=kills})})}
 function hStart(){H.growth={};const n=H.players.length;H.players.forEach(p=>{p.lives=H.mode==='raid'?RAID.lives:5+(n-2)*3;p.bag=[];if(p.bot)p.bs={gold:0}});H.round=1;
  if(H.mode==='raid'){const ks=Object.keys(BOSSES);H.bossKey=Object.hasOwn(BOSSES,H.bossPick)?H.bossPick:ks[Math.floor(Math.random()*ks.length)];
-  H.bossMax=Math.round(BOSSES[H.bossKey].hp*RAID.hpK*Math.pow(n,RAID.nExp)*(n===1?RAID.solo:1));H.bossHp=H.bossMax;H.raidStats={};H.players.forEach(p=>H.raidStats[p.id]={dmg:0,taken:0,heal:0,deaths:0})}
+  const rest=ks.filter(k=>k!==H.bossKey).sort(()=>Math.random()-.5);H.chain=[H.bossKey,...rest];H.stage=0;H.tre={};setBoss();
+  H.raidStats={};H.players.forEach(p=>H.raidStats[p.id]={dmg:0,taken:0,heal:0,deaths:0})}
  hShop()}
 function hShop(){clearTimeout(H.timer);H.phase='shop';H.players.forEach(p=>{p.ready=false;p.got=false;if(p.bot&&p.lives>0)botTurn(p,H.round)});
  H.players.forEach(p=>{p.peek=p.bot&&p.lives>0?{gold:p.bs.gold,shop:[],bag:p.bag,strat:p.strat||'none'}:null});
@@ -673,15 +689,15 @@ function hRaidBattle(){const al=H.players.filter(p=>p.lives>0),strats=al.map(p=>
  recordGrowth(al,r.ev);
  const match={raid:true,ids:[...al.map(p=>p.id),'boss'],bags:[...al.map(p=>p.bag),[]],strats:[...strats,'none'],ev:r.ev,dur:r.dur,
   place:[...r.raid.dead.map(d=>d?2:1),H.bossHp>0?1:2],boss:{key:H.bossKey,name:B0.n,before,after:H.bossHp,max:H.bossMax},stats:r.raid.stats,dead:r.raid.dead};
- broadcast({t:'battle',round:H.round,match,speed:H.speed,players:pub(),raid:raidPub()});
+ H.bseq=(H.bseq||0)+1;broadcast({t:'battle',round:H.round,seq:H.bseq,match,speed:H.speed,players:pub(),raid:raidPub()});
  H.players.forEach(p=>p.watched=false);H.early=false;
  H.next=()=>{if(H.phase!=='battle')return;const left=H.players.filter(p=>p.lives>0);
-  if(H.bossHp<=0||!left.length||H.round>=MAXR){H.phase='over';broadcast({t:'over',players:pub(),raid:{win:H.bossHp<=0,round:H.round,...raidPub(),stats:H.raidStats}})}
+  if(!left.length||(H.bossHp>0&&H.round>=RAID.maxR))raidOver();else if(H.bossHp<=0)hTreasure();
   else{H.round++;hShop()}};
  H.timer=setTimeout(H.next,r.dur/H.speed+CONFIRM_MAX)}
 function hostHandle(id,m){const p=H.players.find(q=>q.id===id);if(!p||!m)return;
  if(m.t==='ready'&&H.phase==='shop'){p.ready=!!m.v;broadcast({t:'status',players:pub()});hPeekSoon();if(humans().every(q=>q.ready))hCollect()}
- else if(m.t==='watched'&&H.phase==='battle'&&m.round===H.round){p.watched=true;
+ else if(m.t==='watched'&&H.phase==='battle'&&m.round===H.round&&(m.seq==null||m.seq===H.bseq)){p.watched=true;
   // 生き残っている全員が「ショップへ進む」を押したら次へ
   const need=H.players.filter(q=>!q.bot&&q.online!==false&&q.lives>0);
   broadcast({t:'confirm',round:H.round,wait:need.filter(q=>!q.watched).map(q=>q.id)});
@@ -741,11 +757,12 @@ const big=()=>S.mode==='raid'||S.players.filter(p=>p.lives>0).length>=3;
 // 取り置き：hold[i] が true の枠は、入れ替えや次のラウンドでもそのまま残す
 const keepHeld=fresh=>fresh.map((k,i)=>S.hold[i]&&S.shop[i]?S.shop[i]:k);
 function startShop(m){S.players=m.players;S.round=m.round;S.raid=m.raid||null;S.mode=m.raid?'raid':'pvp';S.overRaid=null;
- let made=[],bonus=0;if(m.round===1){S.gold=12;S.bag=[];S.store=[];S.growMsg=[];S.shop=[];S.hold=[];S.strat='none';S.bonus=0}else{made=craft(S.bag,S.store);S.gold+=income(S.bag);bonus=S.bonus;S.gold+=bonus;S.bonus=0}
+ let made=[],bonus=0;if(m.round===1){S.gold=12;S.bag=[];S.store=[];S.growMsg=[];S.shop=[];S.hold=[];S.strat='none';S.bonus=0}else{made=craft(S.bag,S.store);S.gold+=income(S.bag);bonus=S.bonus;S.gold+=bonus;S.bonus=0}const treG=m.round===1?0:S.treG||0;S.treG=0;S.gold+=treG;
  S.strat=okStrat(S.strat,big());
  Object.assign(S,{shop:keepHeld(rollShop(m.round,big(),Math.random,S.mode==='raid')),timerEnd:Date.now()+m.dur,ready:false,locked:false,sel:null,screen:'shop'});B=null;render();
  if(S.growMsg&&S.growMsg.length){const g=S.growMsg.join('、');S.growMsg=[];setTimeout(()=>toast('成長！ '+g),1800)}
  if(bonus)setTimeout(()=>toast('盗賊の手袋で +'+bonus+'G'),900);
+ if(treG)setTimeout(()=>toast('宝の分け前 +'+treG+'G'),400);
  if(made.length)setTimeout(()=>sfx('craft'),150);if(made.length)setTimeout(()=>toast('合成！ '+made.map(k=>ITEMS[k].n).join('、')+' ができました'),200)}
 function findItem(u){if(!u)return null;let it=S.bag.find(o=>o.uid===u);if(it)return{it,where:'bag'};it=S.store.find(o=>o.uid===u);return it?{it,where:'store'}:null}
 function buy(i){const k=S.shop[i];if(!k||S.locked)return;const d=ITEMS[k];if(S.gold<d.c)return toast('ゴールドが足りません');
@@ -857,7 +874,7 @@ function askQuit(){const m=$('#modal');m.innerHTML=`<div class="dlg panel" role=
 <p class="mut">${practicing()?'今のゲームは終了して、タイトルに戻ります。':S.isHost?'あなたはホストなので、退出すると全員のゲームが終了します。':'退出すると、このゲームには戻れません。'}</p>
 <div class="row" style="justify-content:center"><button data-q="yes">${practicing()?'やめる':'退出する'}</button><button class="ghost" data-q="no">続ける</button></div></div>`;m.hidden=false;m.querySelector('[data-q=no]').focus()}
 function topBar(){return`<header class="top"><div class="rnd px">ラウンド ${S.round}</div><div class="tmr${secs()<=10?' warn':''}">${S.locked?'集計中':`残り <span id="tm">${secs()}</span> 秒`}</div>${amOut()?'':`<div class="gold px">${S.gold}G</div>`}<div class="pills">${pillsHTML(S.players)}</div>${quitBtn()}${S.raid?bossBar(S.raid):''}</header>`}
-const bossBar=r=>`<div class="bossbar"><b>${esc(r.name)}</b><span class="bb"><i style="width:${Math.max(0,r.hp/r.max*100)}%"></i></span><small>HP ${r.hp} / ${r.max}</small></div>`;
+const bossBar=r=>`<div class="bossbar">${r.total>1?`<span class="tag ph">${r.stage}/${r.total}戦目</span>`:''}<b>${esc(r.name)}</b><span class="bb"><i style="width:${Math.max(0,r.hp/r.max*100)}%"></i></span><small>HP ${r.hp} / ${r.max}</small></div>`;
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
 function cardHTML(k,i){const d=ITEMS[k];return`<div class="cw"><button data-sx="${d.sx||''}" class="card r${rar(d)}${d.sx&&d.sx===S.strat?' sxm':''}${S.hold[i]?' held':''}${S.gold<d.c?' poor':''}${S.sel==='shop:'+i?' on':''}" data-act="buy" data-i="${i}"${S.locked?' disabled':''}><span class="shape" style="--w:${d.w};--h:${d.h}"><span class="it k-${d.k}">${artHTML({key:k})}</span></span><span class="cn">${d.n}</span><span class="price">${d.c}G</span><span class="rk r${rar(d)}">${TIER[rar(d)]}</span>${d.sx?`<span class="sxb">${STRATS[d.sx].n}向き</span>`:''}${S.hold[i]?'<span class="hold">取り置き</span>':''}</button><button class="holdbtn${S.hold[i]?' on':''}" data-act="hold" data-i="${i}" aria-pressed="${!!S.hold[i]}" aria-label="${S.hold[i]?'取り置きを解除':'取り置き'}" title="${S.hold[i]?'取り置きを解除':'取り置き（入れ替えや次のラウンドでも残す）'}"${S.locked?' disabled':''}>${PIN}</button></div>`}
 // 説明文：武器には消費スタミナを自動で付ける
@@ -939,7 +956,7 @@ function growMine(m){const mi=m.ids.indexOf(S.me);if(mi<0)return;const kills=m.e
   it.xp=(it.xp||0)+m.ev.filter(e=>e.e==='hit'&&e.side===mi&&e.uid===it.uid).length;it.kills=(it.kills||0)+kills;it.grow=growOf(it.key,it.xp,it.kills);
   if(it.grow>before)ups.push(`${d.n} +${it.grow}`)}
  S.growMsg=ups}
-function startBattle(msg){const m=msg.match;if(msg.raid!==undefined)S.raid=msg.raid;growMine(m);{const mi=m.ids.indexOf(S.me);if(mi>=0){S.bonus=m.ev.filter(e=>e.e==='steal'&&e.side===mi).length}}B={round:msg.round,m,trig:trigTimes(m),wins:statusWins(m),spent:spentTimes(m),speed:msg.speed||SPEED_DEF,pre:S.players,start:performance.now(),off:0,shown:-1,done:false,maxDur:m.dur};
+function startBattle(msg){const m=msg.match;if(msg.raid!==undefined)S.raid=msg.raid;growMine(m);{const mi=m.ids.indexOf(S.me);if(mi>=0){S.bonus=(m.treasure?S.bonus||0:0)+m.ev.filter(e=>e.e==='steal'&&e.side===mi).length}if(m.treasure&&m.win.includes(S.me))S.treG=(S.treG||0)+m.gold}B={round:msg.round,seq:msg.seq,m,trig:trigTimes(m),wins:statusWins(m),spent:spentTimes(m),speed:msg.speed||SPEED_DEF,pre:S.players,start:performance.now(),off:0,shown:-1,done:false,maxDur:m.dur};
  S.players=msg.players;S.screen='battle';render();sfx('start');if(!looping){looping=true;requestAnimationFrame(loop)}}
 const bNow=()=>(performance.now()-B.start)*B.speed+B.off;
 const PCOL=['#ff6b5e','#4fb3ff','#7ddc6a','#ffc94a','#d66bff'];
@@ -955,11 +972,11 @@ function bossHTML(i,m){const b=m.boss;return`<div class="fighter boss" id="f${i}
 <div class="bossrow"><svg class="bossart" viewBox="0 0 64 64" aria-hidden="true">${BOSS_ART[b.key]||''}</svg><div class="bossinfo2"><div class="hpnum"><span class="vh">0</span> <small>/ <span class="vm">0</span></small></div><div class="bar bossb"><i class="hpb"></i></div>
 <div class="stats"><span class="tag blk">ブロック <b class="vb">0</b></span><span class="tag poi">毒 <b class="vp">0</b></span><span hidden><b class="vr"></b><b class="vs"></b><i class="stb"></i></span></div><p class="mut bt">${BOSSES[b.key].txt}</p></div></div>
 <div class="aim"><span class="al">狙う先</span><span class="ao"></span></div><span hidden class="ai"></span></div>`}
-function vBattle(){const m=B.m,n=m.ids.length;return`<div class="wrap"><header class="top"><div class="rnd px">ラウンド ${B.round} ${m.raid?'レイド':'バトル'+(n>2?'ロイヤル':'')}</div><div class="pills">${pillsHTML(B.done?S.players:B.pre)}</div>${quitBtn()}</header>
+function vBattle(){const m=B.m,n=m.ids.length;return`<div class="wrap"><header class="top"><div class="rnd px">ラウンド ${B.round} ${m.treasure?'分け前争い':m.raid?'レイド':'バトル'+(n>2?'ロイヤル':'')}</div><div class="pills">${pillsHTML(B.done?S.players:B.pre)}</div>${quitBtn()}</header>
 <div class="arena" style="--n:${m.raid?Math.max(1,n-1):n}">${m.ids.map((id,i)=>m.raid&&id==='boss'?bossHTML(i,m):fighterHTML(i,id,m.bags[i])).join('')}<svg class="arrows" id="arw" aria-hidden="true"><defs>${PCOL.map((c,i)=>`<marker id="mk${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs></svg><div class="banner px" id="ban"></div></div>
 <div id="bi" class="panel bi" hidden></div>
 <details class="panel blog" open><summary>戦闘ログ</summary><ol id="log"></ol></details>
-<p class="mut hint">バッグのアイテムをタップすると詳細が見られます${B.m.raid?'。ボスの攻撃先はヘイトの比で決まります（「狙われ」はボスに狙われる確率）':''}${!B.m.raid&&B.m.ids.length>2?'。「狙う先」はその人の攻撃が誰に向かう確率、「狙われ」は各プレイヤーがその人を狙う確率です（ヘイトの比で決まります）':''}</p><div class="ctl"><button class="ghost sm" data-act="skip">結果までスキップ</button></div><div id="res" class="panel" hidden></div></div>`}
+<p class="mut hint">バッグのアイテムをタップすると詳細が見られます${B.m.raid?'。ボスの攻撃先はヘイトの比で決まります（「狙われ」はボスに狙われる確率）':''}${B.m.treasure?'。ボスを倒した宝をめぐる仲間割れ！ 勝っても負けてもライフは減りません':''}${!B.m.raid&&B.m.ids.length>2?'。「狙う先」はその人の攻撃が誰に向かう確率、「狙われ」は各プレイヤーがその人を狙う確率です（ヘイトの比で決まります）':''}</p><div class="ctl"><button class="ghost sm" data-act="skip">結果までスキップ</button></div><div id="res" class="panel" hidden></div></div>`}
 // 攻撃先の確率：戦闘計算と同じルール（ヘイト比例・隠れ蓑の間は除外・狩人はHP最小）
 function aimOdds(s,now){const m=B.m,n=m.ids.length,st=m.strats||[];
  const hate=m.bags.map((bag,i)=>Math.max(.5,hateOf(bag)+((SMOD[st[i]]||{}).hate||0)));
@@ -1036,7 +1053,7 @@ const tstr=t=>{const s=Math.floor(t/1000);return Math.floor(s/60)+':'+String(s%6
 function addLog(e){const ol=$('#log');if(!ol)return;const h=fmtLog(e);if(!h)return;const li=document.createElement('li');li.innerHTML=`<time>${tstr(e.t)}</time>${h}`;ol.prepend(li);while(ol.children.length>200)ol.lastChild.remove()}
 function markDead(ids,place){for(const i of ids){const p=$('#f'+i);if(!p)continue;p.classList.add('dead');p.querySelector('.plc').textContent=B&&B.m.raid?(B.m.ids[i]==='boss'?' 討伐！':' 戦闘不能'):place+'位'}}
 function setPhase(i){const p=$('#f'+i);if(!p)return;p.classList.add('ph2');const t=p.querySelector('.ph');if(t)t.textContent='第2形態'}
-function endText(place){if(B&&B.m.raid){const b=B.m.boss;return b.after<=0?'討伐成功！':B.m.dead.every(Boolean)?'全滅…':'時間切れ（ボスが退いた）'}const w=B.m.ids.filter((id,i)=>place[i]===1);return w.length===B.m.ids.length?'引き分け':w.map(id=>esc(nm(id))).join('＆')+' の勝ち！'}
+function endText(place){if(B&&B.m.treasure){const w=B.m.ids.filter((id,i)=>place[i]===1);return w.length===B.m.ids.length?'宝は山分け':w.map(id=>esc(nm(id))).join('＆')+' が宝を手にした！'}if(B&&B.m.raid){const b=B.m.boss;return b.after<=0?'討伐成功！':B.m.dead.every(Boolean)?'全滅…':'時間切れ（ボスが退いた）'}const w=B.m.ids.filter((id,i)=>place[i]===1);return w.length===B.m.ids.length?'引き分け':w.map(id=>esc(nm(id))).join('＆')+' の勝ち！'}
 function banner(t,keep){const b=$('#ban');if(!b)return;b.innerHTML=t;clearTimeout(banner.tm);if(!keep)banner.tm=setTimeout(()=>{if(b.innerHTML===t)b.innerHTML=''},1300)}
 function fx(e){addLog(e);switch(e.e){
  case 'hit':sfx(e.crit?'crit':e.b&&!e.v?'block':'hit');flash(e.side,e.uid);arrow(e.side,e.tg,e.uid,e.crit?'crit':'hit');aim(e.side,e.tg);if(e.b)fl(e.tg,'防'+e.b,'blk');if(e.v>0||!e.b)fl(e.tg,(e.crit?'会心 ':'')+'-'+e.v,e.crit?'crit':'dmg');if(e.v>0)shake(e.tg);break;
@@ -1065,13 +1082,13 @@ function syncView(){if(!B||S.screen!=='battle')return;const m=B.m,now=bNow();if(
  const ol=$('#log');if(ol)ol.innerHTML='';for(let j=0;j<=i;j++){if(m.ev[j].e==='phase')setPhase(m.ev[j].side);if(m.ev[j].e==='dead')markDead(m.ev[j].ids,m.ev[j].place);addLog(m.ev[j])}
  if(m.ev[i].e==='end')banner(endText(m.ev[i].place),true);if(B.done)showRes()}
 function waitText(){if(!B||!B.sent)return'';const ws=(B.wait||[]).filter(id=>id!==S.me);return ws.length?'確認待ち：'+ws.map(id=>esc(nm(id))).join('、'):'まもなく次へ進みます…'}
-function confirmNext(){if(!B||B.sent)return;B.sent=true;send({t:'watched',round:B.round});const btn=$('#nextbtn');if(btn){btn.disabled=true;btn.textContent='ほかのプレイヤーを待っています…'}const w=$('#cfw');if(w)w.innerHTML=waitText()}
+function confirmNext(){if(!B||B.sent)return;B.sent=true;send({t:'watched',round:B.round,seq:B.seq});const btn=$('#nextbtn');if(btn){btn.disabled=true;btn.textContent='ほかのプレイヤーを待っています…'}const w=$('#cfw');if(w)w.innerHTML=waitText()}
 function raidRes(m){const b=m.boss,dealt=b.before-b.after;
- return`<h3>${b.after<=0?'討伐成功！':'このラウンドの結果'}</h3><p>${esc(b.name)}に <b class="big2">${dealt}</b> ダメージ（残りHP ${b.after} / ${b.max}）</p><div class="bar bossb"><i style="width:${Math.max(0,b.after/b.max*100)}%"></i></div>
+ return`<h3>${b.after<=0?'討伐成功！':'このラウンドの結果'}</h3>${b.after<=0?'<p class="bonus">次は宝をめぐる分け前争い！</p>':''}<p>${esc(b.name)}に <b class="big2">${dealt}</b> ダメージ（残りHP ${b.after} / ${b.max}）</p><div class="bar bossb"><i style="width:${Math.max(0,b.after/b.max*100)}%"></i></div>
  <div class="scroll"><table class="rst"><thead><tr><th>名前</th><th>与ダメージ</th><th>受けたダメージ</th><th>回復</th>${m.stats.some(x=>x.ff)?'<th>誤爆</th>':''}<th>結果</th></tr></thead><tbody>${m.ids.slice(0,-1).map((id,i)=>`<tr><td>${esc(nm(id))}</td><td>${m.stats[i].dmg}</td><td>${m.stats[i].taken}<small>（防${m.stats[i].blocked}）</small></td><td>${m.stats[i].heal}</td>${m.stats.some(x=>x.ff)?`<td>${m.stats[i].ff}</td>`:''}<td>${m.dead[i]?'<span class="dl">戦闘不能 ♥−1</span>':'生存'}</td></tr>`).join('')}</tbody></table></div>`}
 function showRes(){const r=$('#res');if(!r)return;r.hidden=false;const m=B.m;
  const rows=m.ids.map((id,i)=>({id,pl:m.place[i]})).sort((a,b)=>a.pl-b.pl);
- r.innerHTML=`${m.raid?raidRes(m):`<h3>このラウンドの結果</h3><ul class="rl">${rows.map(x=>`<li><span class="${x.pl===1?'w':''}">${x.pl}位　${esc(nm(x.id))}</span>　<span class="dl">${x.pl===1?'♥±0':'♥−'+(x.pl-1)}</span></li>`).join('')}</ul>`}<div class="pills" style="margin:0">${pillsHTML(S.players)}</div><div class="row"><button id="nextbtn" data-act="next"${B.sent?' disabled':''}>${B.sent?'ほかのプレイヤーを待っています…':(S.players.find(p=>p.id===S.me)||{lives:0}).lives>0?'ショップへ進む':'次へ進む'}</button></div><p class="mut" id="cfw">${B.sent?waitText():'結果と戦闘ログを確認したら、ボタンを押してください。'}</p>`;
+ r.innerHTML=`${m.raid?raidRes(m):`<h3>${m.treasure?'分け前争いの結果':'このラウンドの結果'}</h3>${m.treasure?`<p class="mut">${m.last?'最後の宝は名誉の証。':`勝者は次のショップで <b>+${m.gold}G</b>。`}ライフは減りません。</p>`:''}<ul class="rl">${rows.map(x=>`<li><span class="${x.pl===1?'w':''}">${x.pl}位　${esc(nm(x.id))}</span>　${m.treasure?(x.pl===1?`<span class="w">宝を獲得${m.gold?' +'+m.gold+'G':''}</span>`:''):`<span class="dl">${x.pl===1?'♥±0':'♥−'+(x.pl-1)}</span>`}</li>`).join('')}</ul>`}<div class="pills" style="margin:0">${pillsHTML(S.players)}</div><div class="row"><button id="nextbtn" data-act="next"${B.sent?' disabled':''}>${B.sent?'ほかのプレイヤーを待っています…':(S.players.find(p=>p.id===S.me)||{lives:0}).lives>0&&!(m.treasure&&m.last)&&!(m.raid&&m.boss.after<=0)?'ショップへ進む':'次へ進む'}</button></div><p class="mut" id="cfw">${B.sent?waitText():'結果と戦闘ログを確認したら、ボタンを押してください。'}</p>`;
  const tp=$('.top .pills');if(tp)tp.innerHTML=pillsHTML(S.players)}
 function loop(){if(S.screen!=='battle'||!B){looping=false;return}
  const now=bNow(),m=B.m;let i=B.shown;
@@ -1082,8 +1099,8 @@ function loop(){if(S.screen!=='battle'||!B){looping=false;return}
  requestAnimationFrame(loop)}
 
 function vRaidOver(){const r=S.overRaid,rows=Object.entries(r.stats||{}).map(([id,x])=>({id,...x})).sort((a,b)=>b.dmg-a.dmg),mvp=rows[0];
- return`<div class="wrap"><div class="panel over"><h1>${r.win?'討伐成功！':'討伐失敗…'}</h1><p>${esc(r.name)}${r.win?`をラウンド${r.round}で倒しました`:`の残りHP ${r.hp} / ${r.max}`}</p>
- <div class="scroll"><table class="rst"><thead><tr><th>名前</th><th>与ダメージ</th><th>受けたダメージ</th><th>回復</th>${rows.some(x=>x.ff)?'<th>誤爆</th>':''}<th>戦闘不能</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x===mvp&&x.dmg>0?'<span class="mvp">MVP</span> ':''}${esc(nm(x.id))}</td><td>${x.dmg}</td><td>${x.taken}</td><td>${x.heal}</td>${rows.some(y=>y.ff)?`<td>${x.ff||0}</td>`:''}<td>${x.deaths}回</td></tr>`).join('')}</tbody></table></div>
+ return`<div class="wrap"><div class="panel over"><h1>${r.win?'全ボス討伐！':'討伐失敗…'}</h1><p>${r.win?`ラウンド${r.round}で${r.total}体すべてを倒しました`:`${r.total}体中${r.killed}体を討伐（${esc(r.name)}の残りHP ${r.hp} / ${r.max}）`}</p>
+ <div class="scroll"><table class="rst"><thead><tr><th>名前</th><th>与ダメージ</th><th>受けたダメージ</th><th>回復</th>${rows.some(x=>x.ff)?'<th>誤爆</th>':''}<th>宝</th><th>戦闘不能</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x===mvp&&x.dmg>0?'<span class="mvp">MVP</span> ':''}${esc(nm(x.id))}</td><td>${x.dmg}</td><td>${x.taken}</td><td>${x.heal}</td>${rows.some(y=>y.ff)?`<td>${x.ff||0}</td>`:''}<td>${(r.tre||{})[x.id]||0}個</td><td>${x.deaths}回</td></tr>`).join('')}</tbody></table></div>
  <div class="row" style="justify-content:center">${S.isHost?'<button data-act="again">同じメンバーでもう一度</button>':''}<button class="ghost" data-act="title">タイトルへ</button></div></div></div>`}
 function vOver(){if(S.overRaid)return vRaidOver();const rk=[...S.players].sort((a,b)=>b.lives-a.lives),tie=rk[1]&&rk[1].lives===rk[0].lives;
  return`<div class="wrap"><div class="panel over"><h1>${tie?'引き分け！':esc(rk[0].name)+' の優勝！'}</h1><ol>${rk.map(p=>`<li>${esc(p.name)} <b style="color:var(--red)">♥${p.lives}</b></li>`).join('')}</ol>
