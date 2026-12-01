@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>バッグ・アリーナ v37</title>
+<title>バッグ・アリーナ v38</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -170,6 +170,18 @@ button.on{outline:2px solid var(--acc)}
 .rst{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.rst th,.rst td{padding:5px 6px;border-bottom:1px solid #ffffff14;text-align:right;white-space:nowrap}.rst th:first-child,.rst td:first-child{text-align:left}
 .big2{font-family:DotGothic16;font-size:22px;font-weight:400;color:var(--acc)}.lmode{margin:6px 0}.mvp{font-size:11px;font-weight:800;color:#1b1307;background:var(--acc);border-radius:4px;padding:1px 5px}
 .spect{--c:min(44px,calc((100vw - 72px)/6))}.spinfo{margin:8px 0 12px}.spinfo .gold{font-size:20px}
+.arena.ffshake{animation:ffsh .7s cubic-bezier(.36,.07,.19,.97)}
+@keyframes ffsh{10%,90%{transform:translate(-3px,1px) rotate(-.4deg)}20%,80%{transform:translate(6px,-2px) rotate(.6deg)}30%,50%,70%{transform:translate(-12px,3px) rotate(-1deg)}40%,60%{transform:translate(12px,-3px) rotate(1deg)}}
+.ffov{position:fixed;inset:0;z-index:70;pointer-events:none;background:radial-gradient(circle,#ff2a2a00 20%,#ff2a2acc 100%);animation:ffov 1.3s ease-out forwards}
+@keyframes ffov{0%{opacity:0}8%{opacity:1;background-color:#fff6}20%{background-color:#0000}100%{opacity:0}}
+.float.ffk{color:#fff;font-size:40px;-webkit-text-stroke:2px #c0001a;text-shadow:0 4px 0 #000,0 0 20px #ff2a2a;animation:ffup 1.6s ease-out forwards;z-index:7}
+@keyframes ffup{0%{transform:scale(3) rotate(-12deg);opacity:0}15%{transform:scale(1) rotate(-6deg);opacity:1}75%{opacity:1}100%{transform:translateY(-30px) rotate(-6deg);opacity:0}}
+.fighter.ffko::before{content:"誤爆KO";position:absolute;left:50%;top:40%;z-index:6;transform:translate(-50%,-50%) rotate(-14deg);white-space:nowrap;font-family:DotGothic16;font-size:clamp(22px,9cqw,34px);color:#ff3b3b;border:4px solid #ff3b3b;border-radius:10px;padding:2px 12px;background:#0009;filter:none;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{0%{transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0}100%{transform:translate(-50%,-50%) rotate(-14deg) scale(1);opacity:1}}
+.fighter.ffko{filter:none;opacity:1}.fighter.ffko>*:not(.float){filter:grayscale(1);opacity:.55}
+.tag.senpan{background:#c0001a;color:#fff;font-weight:800;animation:glow 1s ease-in-out infinite}
+.ffb{display:block;font-size:clamp(32px,9vw,56px);color:#ff3b3b}.ffs{display:block;font-family:"M PLUS Rounded 1c";font-size:15px;color:#fff;font-weight:800;white-space:normal;text-align:center;background:#000c;border-radius:8px;padding:4px 10px;width:min(80vw,420px);margin:6px auto 0;text-shadow:none}
+.fflog{color:#ff6b6b!important}
 .tag.hate{color:#ffb36b}.tag.strt{color:#1b1307;background:var(--acc);font-weight:800}
 .strat{margin:12px 0 0;padding:10px;border-radius:10px;background:#0003}.strat .hd{margin-bottom:6px}.strat p{margin:6px 0 0;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:36px;padding:0 12px;font-size:13px;background:var(--pn2);color:var(--ink);box-shadow:none;border:2px solid transparent}.chip.on{border-color:var(--acc);background:#3a3218;color:var(--acc)}
@@ -242,7 +254,7 @@ button.on{outline:2px solid var(--acc)}
 <script>
 {
 // バージョン：更新するたびにここを上げる。ホストと参加者で違うと入室できない
-const VERSION='v37',VERSION_DATE='2026-12-01';
+const VERSION='v38',VERSION_DATE='2026-12-01';
 const GW=6,GH=4,MAXR=15,STORE=8;
 // バトルの再生速度（シミュレーション時間に対する倍率）
 const SPEEDS=[[0.5,'ゆっくり'],[0.75,'ふつう'],[1.5,'はやい']],SPEED_DEF=0.75;
@@ -395,7 +407,7 @@ function simulate(bags,seed,round,strats=[],opts={}){
  const RB=opts.boss?BOSSES[opts.boss.key]:null,BI=RB?F.length:-1;
  if(RB)F.push({boss:true,hp:opts.boss.hp,max:opts.boss.max,blk:0,poi:0,reg:0,st:5,items:[],elix:[],thorns:0,hate:1,place:0,rage:0,rageN:0,hblk:0,
   mul:(1+RAID.roundUp*(round-1))*(bags.length===1?RAID.soloDmg:Math.min(1,RAID.dmgBase+RAID.dmgPer*bags.length)),atk:0,spT:0,phase:opts.boss.hp<opts.boss.max/2?2:1,poiSrc:{}});
- const stats=F.map(()=>({dmg:0,taken:0,blocked:0,heal:0,ff:0}));N=F.length;
+ const stats=F.map(()=>({dmg:0,taken:0,blocked:0,heal:0,ff:0,ffk:0}));N=F.length;
  const snap=()=>F.map(f=>[Math.max(0,Math.round(f.hp)),f.max,f.blk,f.poi,f.reg,Math.round(f.st*10)/10]);
  const log=o=>{o.t=t;o.s=snap();ev.push(o);
   if(RB){if((o.e==='hit'||o.e==='thorns'||o.e==='reflect')&&o.tg===BI)stats[o.side].dmg+=o.v;
@@ -403,7 +415,8 @@ function simulate(bags,seed,round,strats=[],opts={}){
    if((o.e==='heal'||o.e==='rtick')&&o.side!==BI)stats[o.side].heal+=o.v}};
  // 味方への誤爆：ブロックで防げる。とどめになっても「倒した」扱いにはしない
  const ffHit=(s,j,v,uid,pierce,splash)=>{const o=F[j];let b=0;if(!pierce&&o.blk>0){b=Math.min(o.blk,v);o.blk-=b;v-=b}
-  o.hp-=v;stats[s].ff+=v;log({e:'ffhit',side:s,tg:j,uid,v,b,splash});if(j!==s)hurt(j);elix(j)};
+  const alive=o.hp>0;o.hp-=v;stats[s].ff+=v;log({e:'ffhit',side:s,tg:j,uid,v,b,splash});
+  if(alive&&o.hp<=0){stats[s].ffk++;log({e:'ffkill',side:s,tg:j,uid,splash})}if(j!==s)hurt(j);elix(j)};
  const live=()=>F.filter(f=>!f.place).length;
  // 隠れ蓑の間は狙われない（全員が隠れているときは普通に狙う）
  const pick=s=>{if(RB&&s!==BI)return F[BI].hp>0?BI:-1;
@@ -495,7 +508,7 @@ function simulate(bags,seed,round,strats=[],opts={}){
  }
  F.forEach(f=>{if(!f.place)f.place=1});
  const place=F.map(f=>f.place);log({e:'end',place});
- return{ev,place,dur:t,steal:F.map(f=>f.stole||0),raid:RB?{bossHp:Math.max(0,Math.round(F[BI].hp)),dead:F.slice(0,BI).map(f=>f.hp<=0),stats:stats.slice(0,BI).map(x=>({ff:Math.round(x.ff),dmg:Math.round(x.dmg),taken:Math.round(x.taken),blocked:Math.round(x.blocked),heal:Math.round(x.heal)}))}:null};
+ return{ev,place,dur:t,steal:F.map(f=>f.stole||0),raid:RB?{bossHp:Math.max(0,Math.round(F[BI].hp)),dead:F.slice(0,BI).map(f=>f.hp<=0),stats:stats.slice(0,BI).map(x=>({ff:Math.round(x.ff),ffk:x.ffk,dmg:Math.round(x.dmg),taken:Math.round(x.taken),blocked:Math.round(x.blocked),heal:Math.round(x.heal)}))}:null};
 }
 
 // ---------- CPU ----------
@@ -684,7 +697,7 @@ function hBattle(){if(H.phase!=='collect')return;clearTimeout(H.timer);H.phase='
 function hRaidBattle(){const al=H.players.filter(p=>p.lives>0),strats=al.map(p=>okStrat(p.strat||'none',true)),B0=BOSSES[H.bossKey],before=H.bossHp;
  const r=simulate(al.map(p=>p.bag),(Math.random()*4294967296)>>>0,H.round,strats,{boss:{key:H.bossKey,hp:H.bossHp,max:H.bossMax}});
  H.bossHp=r.raid.bossHp;
- al.forEach((p,i)=>{const st=H.raidStats[p.id]||(H.raidStats[p.id]={dmg:0,taken:0,heal:0,deaths:0}),x=r.raid.stats[i];st.ff=(st.ff||0)+x.ff;st.dmg+=x.dmg;st.taken+=x.taken;st.heal+=x.heal;
+ al.forEach((p,i)=>{const st=H.raidStats[p.id]||(H.raidStats[p.id]={dmg:0,taken:0,heal:0,deaths:0}),x=r.raid.stats[i];st.ff=(st.ff||0)+x.ff;st.ffk=(st.ffk||0)+x.ffk;st.dmg+=x.dmg;st.taken+=x.taken;st.heal+=x.heal;
   if(r.raid.dead[i]){p.lives--;st.deaths++}if(p.bot&&r.steal[i])p.bs.gold+=r.steal[i]});
  recordGrowth(al,r.ev);
  const match={raid:true,ids:[...al.map(p=>p.id),'boss'],bags:[...al.map(p=>p.bag),[]],strats:[...strats,'none'],ev:r.ev,dur:r.dur,
@@ -1042,16 +1055,27 @@ function fmtLog(e){const m=B.m,who=i=>`<b style="color:${PCOL[i]}">${esc(nm(m.id
   case 'thorns':return`${who(e.side)}のトゲ → ${who(e.tg)} ${e.v}ダメージ`;
   case 'ptick':return`${who(e.side)}が毒で${e.v}ダメージ${e.b?`（ブロックで${e.b}防いだ）`:''}`;
   case 'kill':return`${who(e.side)}${itm(e.side,e.uid)}で ${who(e.tg)} にとどめ`;
+  case 'ffkill':return`<strong class="fflog">誤爆KO！ ${who(e.side)}が${e.side===e.tg?'自分':who(e.tg)}を倒してしまった</strong>`;
   case 'ffhit':return`${who(e.side)}${itm(e.side,e.uid)}${e.splash?'の爆風':'が暴走'} → ${e.tg===e.side?'自分':who(e.tg)}に<em>${e.v}ダメージ</em>${e.b?`（防御${e.b}）`:''}`;
   case 'special':return`<strong>${who(e.side)}の${SPN[e.k]||'大技'}！</strong>`;
   case 'phase':return`<strong>${who(e.side)}が第2形態に！ 攻撃が激しくなる</strong>`;
-  case 'dead':return`<strong>${e.ids.map(who).join('・')} が脱落（${e.place}位）</strong>`;
+  case 'dead':return m.raid?`<strong>${e.ids.map(who).join('・')} ${e.ids.includes(m.ids.length-1)?'を討伐！':'が戦闘不能'}</strong>`:`<strong>${e.ids.map(who).join('・')} が脱落（${e.place}位）</strong>`;
   case 'fatigue':return e.v===1?'<strong>サドンデス：全員に疲労ダメージ</strong>':null;
   case 'end':return'<strong>決着</strong>';
   default:return null}}
 const tstr=t=>{const s=Math.floor(t/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function addLog(e){const ol=$('#log');if(!ol)return;const h=fmtLog(e);if(!h)return;const li=document.createElement('li');li.innerHTML=`<time>${tstr(e.t)}</time>${h}`;ol.prepend(li);while(ol.children.length>200)ol.lastChild.remove()}
 function markDead(ids,place){for(const i of ids){const p=$('#f'+i);if(!p)continue;p.classList.add('dead');p.querySelector('.plc').textContent=B&&B.m.raid?(B.m.ids[i]==='boss'?' 討伐！':' 戦闘不能'):place+'位'}}
+// 誤爆で味方を倒した：ヒットストップ・画面全体の揺れ・赤い閃光・「誤爆KO」のスタンプ・犯人に「戦犯」
+function markFF(e){const v=$('#f'+e.tg),a=$('#f'+e.side);if(v)v.classList.add('ffko');
+ if(a&&e.side!==e.tg&&!a.querySelector('.senpan')){const t=document.createElement('span');t.className='tag senpan';t.textContent='戦犯';const st=a.querySelector('.stats');if(st)st.prepend(t)}}
+function ffKill(e,live){markFF(e);if(!live)return;
+ B.off-=1100*B.speed;sfx('crit');setTimeout(()=>sfx('dead'),120);setTimeout(()=>sfx('lose'),450);
+ const ar=$('.arena');if(ar){ar.classList.remove('ffshake');void ar.offsetWidth;ar.classList.add('ffshake')}
+ const ov=document.createElement('div');ov.className='ffov';document.body.appendChild(ov);setTimeout(()=>ov.remove(),1300);
+ fl(e.tg,'誤爆KO!!','ffk');
+ const self=e.side===e.tg;banner(`<span class="ffb">${self?'自滅！':'まさかの誤爆！'}</span><small class="ffs">${esc(nm(B.m.ids[e.side]))}${self?'が自分を':' → '+esc(nm(B.m.ids[e.tg]))+' を'}${e.splash?'爆風で':''}倒してしまった…</small>`);
+ clearTimeout(banner.tm);banner.tm=setTimeout(()=>{const b=$('#ban');if(b)b.innerHTML=''},2400)}
 function setPhase(i){const p=$('#f'+i);if(!p)return;p.classList.add('ph2');const t=p.querySelector('.ph');if(t)t.textContent='第2形態'}
 function endText(place){if(B&&B.m.treasure){const w=B.m.ids.filter((id,i)=>place[i]===1);return w.length===B.m.ids.length?'宝は山分け':w.map(id=>esc(nm(id))).join('＆')+' が宝を手にした！'}if(B&&B.m.raid){const b=B.m.boss;return b.after<=0?'討伐成功！':B.m.dead.every(Boolean)?'全滅…':'時間切れ（ボスが退いた）'}const w=B.m.ids.filter((id,i)=>place[i]===1);return w.length===B.m.ids.length?'引き分け':w.map(id=>esc(nm(id))).join('＆')+' の勝ち！'}
 function banner(t,keep){const b=$('#ban');if(!b)return;b.innerHTML=t;clearTimeout(banner.tm);if(!keep)banner.tm=setTimeout(()=>{if(b.innerHTML===t)b.innerHTML=''},1300)}
@@ -1073,19 +1097,20 @@ function fx(e){addLog(e);switch(e.e){
  case 'rtick':fl(e.side,'+'+e.v,'heal');break;
  case 'thorns':sfx('thorns');arrow(e.side,e.tg,null,'thorn');fl(e.tg,'トゲ -'+e.v,'dmg');break;
  case 'ffhit':sfx('hit');flash(e.side,e.uid);arrow(e.side,e.tg,e.uid,e.splash?'poi':'crit');if(e.b)fl(e.tg,'防'+e.b,'blk');fl(e.tg,(e.splash?'爆風 ':'誤爆 ')+'-'+e.v,'dmg');if(e.v>0)shake(e.tg);break;
+ case 'ffkill':ffKill(e,true);break;
  case 'special':sfx('dead');banner(esc(nm(B.m.ids[e.side]))+'の'+(SPN[e.k]||'大技')+'！');break;
  case 'phase':sfx('start');setPhase(e.side);banner('第2形態！ 攻撃が激しくなる');break;
  case 'fatigue':e.s.forEach((x,i)=>{if(x[0]>0)fl(i,'-'+e.v,'mis')});if(e.v===1)banner('サドンデス');break;
- case 'dead':sfx('dead');markDead(e.ids,e.place);if(B.m.ids.length>2&&e.place>1)banner(e.ids.map(i=>esc(nm(B.m.ids[i]))).join('＆')+' 脱落');break;
+ case 'dead':sfx('dead');markDead(e.ids,e.place);if(B.m.raid){if(!B.m.ev.some(x=>x.e==='ffkill'&&x.t===e.t&&e.ids.includes(x.tg)))banner(e.ids.map(i=>esc(nm(B.m.ids[i]))).join('＆')+(e.ids.includes(B.m.ids.length-1)?' 討伐！':' 戦闘不能'))}else if(B.m.ids.length>2&&e.place>1)banner(e.ids.map(i=>esc(nm(B.m.ids[i]))).join('＆')+' 脱落');break;
  case 'end':{const mi=B.m.ids.indexOf(S.me);sfx(mi<0||e.place[mi]===1?'win':'lose');banner(endText(e.place),true);break}}}
 function syncView(){if(!B||S.screen!=='battle')return;const m=B.m,now=bNow();if(!B.gauges||!B.gauges[0]||!document.contains(B.gauges[0].g))addGauges();updateGauges(now);let i=0;while(i+1<m.ev.length&&m.ev[i+1].t<=now)i++;B.shown=i;applySnap(m.ev[i].s);
- const ol=$('#log');if(ol)ol.innerHTML='';for(let j=0;j<=i;j++){if(m.ev[j].e==='phase')setPhase(m.ev[j].side);if(m.ev[j].e==='dead')markDead(m.ev[j].ids,m.ev[j].place);addLog(m.ev[j])}
+ const ol=$('#log');if(ol)ol.innerHTML='';for(let j=0;j<=i;j++){if(m.ev[j].e==='phase')setPhase(m.ev[j].side);if(m.ev[j].e==='ffkill')markFF(m.ev[j]);if(m.ev[j].e==='dead')markDead(m.ev[j].ids,m.ev[j].place);addLog(m.ev[j])}
  if(m.ev[i].e==='end')banner(endText(m.ev[i].place),true);if(B.done)showRes()}
 function waitText(){if(!B||!B.sent)return'';const ws=(B.wait||[]).filter(id=>id!==S.me);return ws.length?'確認待ち：'+ws.map(id=>esc(nm(id))).join('、'):'まもなく次へ進みます…'}
 function confirmNext(){if(!B||B.sent)return;B.sent=true;send({t:'watched',round:B.round,seq:B.seq});const btn=$('#nextbtn');if(btn){btn.disabled=true;btn.textContent='ほかのプレイヤーを待っています…'}const w=$('#cfw');if(w)w.innerHTML=waitText()}
 function raidRes(m){const b=m.boss,dealt=b.before-b.after;
  return`<h3>${b.after<=0?'討伐成功！':'このラウンドの結果'}</h3>${b.after<=0?'<p class="bonus">次は宝をめぐる分け前争い！</p>':''}<p>${esc(b.name)}に <b class="big2">${dealt}</b> ダメージ（残りHP ${b.after} / ${b.max}）</p><div class="bar bossb"><i style="width:${Math.max(0,b.after/b.max*100)}%"></i></div>
- <div class="scroll"><table class="rst"><thead><tr><th>名前</th><th>与ダメージ</th><th>受けたダメージ</th><th>回復</th>${m.stats.some(x=>x.ff)?'<th>誤爆</th>':''}<th>結果</th></tr></thead><tbody>${m.ids.slice(0,-1).map((id,i)=>`<tr><td>${esc(nm(id))}</td><td>${m.stats[i].dmg}</td><td>${m.stats[i].taken}<small>（防${m.stats[i].blocked}）</small></td><td>${m.stats[i].heal}</td>${m.stats.some(x=>x.ff)?`<td>${m.stats[i].ff}</td>`:''}<td>${m.dead[i]?'<span class="dl">戦闘不能 ♥−1</span>':'生存'}</td></tr>`).join('')}</tbody></table></div>`}
+ <div class="scroll"><table class="rst"><thead><tr><th>名前</th><th>与ダメージ</th><th>受けたダメージ</th><th>回復</th>${m.stats.some(x=>x.ff)?'<th>誤爆</th>':''}<th>結果</th></tr></thead><tbody>${m.ids.slice(0,-1).map((id,i)=>`<tr><td>${esc(nm(id))}</td><td>${m.stats[i].dmg}</td><td>${m.stats[i].taken}<small>（防${m.stats[i].blocked}）</small></td><td>${m.stats[i].heal}</td>${m.stats.some(x=>x.ff)?`<td>${m.stats[i].ff}${m.stats[i].ffk?`<small class="dl">（KO×${m.stats[i].ffk}）</small>`:''}</td>`:''}<td>${m.dead[i]?'<span class="dl">戦闘不能 ♥−1</span>':'生存'}</td></tr>`).join('')}</tbody></table></div>`}
 function showRes(){const r=$('#res');if(!r)return;r.hidden=false;const m=B.m;
  const rows=m.ids.map((id,i)=>({id,pl:m.place[i]})).sort((a,b)=>a.pl-b.pl);
  r.innerHTML=`${m.raid?raidRes(m):`<h3>${m.treasure?'分け前争いの結果':'このラウンドの結果'}</h3>${m.treasure?`<p class="mut">${m.last?'最後の宝は名誉の証。':`勝者は次のショップで <b>+${m.gold}G</b>。`}ライフは減りません。</p>`:''}<ul class="rl">${rows.map(x=>`<li><span class="${x.pl===1?'w':''}">${x.pl}位　${esc(nm(x.id))}</span>　${m.treasure?(x.pl===1?`<span class="w">宝を獲得${m.gold?' +'+m.gold+'G':''}</span>`:''):`<span class="dl">${x.pl===1?'♥±0':'♥−'+(x.pl-1)}</span>`}</li>`).join('')}</ul>`}<div class="pills" style="margin:0">${pillsHTML(S.players)}</div><div class="row"><button id="nextbtn" data-act="next"${B.sent?' disabled':''}>${B.sent?'ほかのプレイヤーを待っています…':(S.players.find(p=>p.id===S.me)||{lives:0}).lives>0&&!(m.treasure&&m.last)&&!(m.raid&&m.boss.after<=0)?'ショップへ進む':'次へ進む'}</button></div><p class="mut" id="cfw">${B.sent?waitText():'結果と戦闘ログを確認したら、ボタンを押してください。'}</p>`;
@@ -1100,7 +1125,7 @@ function loop(){if(S.screen!=='battle'||!B){looping=false;return}
 
 function vRaidOver(){const r=S.overRaid,rows=Object.entries(r.stats||{}).map(([id,x])=>({id,...x})).sort((a,b)=>b.dmg-a.dmg),mvp=rows[0];
  return`<div class="wrap"><div class="panel over"><h1>${r.win?'全ボス討伐！':'討伐失敗…'}</h1><p>${r.win?`ラウンド${r.round}で${r.total}体すべてを倒しました`:`${r.total}体中${r.killed}体を討伐（${esc(r.name)}の残りHP ${r.hp} / ${r.max}）`}</p>
- <div class="scroll"><table class="rst"><thead><tr><th>名前</th><th>与ダメージ</th><th>受けたダメージ</th><th>回復</th>${rows.some(x=>x.ff)?'<th>誤爆</th>':''}<th>宝</th><th>戦闘不能</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x===mvp&&x.dmg>0?'<span class="mvp">MVP</span> ':''}${esc(nm(x.id))}</td><td>${x.dmg}</td><td>${x.taken}</td><td>${x.heal}</td>${rows.some(y=>y.ff)?`<td>${x.ff||0}</td>`:''}<td>${(r.tre||{})[x.id]||0}個</td><td>${x.deaths}回</td></tr>`).join('')}</tbody></table></div>
+ <div class="scroll"><table class="rst"><thead><tr><th>名前</th><th>与ダメージ</th><th>受けたダメージ</th><th>回復</th>${rows.some(x=>x.ff)?'<th>誤爆</th>':''}<th>宝</th><th>戦闘不能</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x===mvp&&x.dmg>0?'<span class="mvp">MVP</span> ':''}${x.ffk&&x.ffk===Math.max(...rows.map(y=>y.ffk||0))?'<span class="tag senpan">戦犯</span> ':''}${esc(nm(x.id))}</td><td>${x.dmg}</td><td>${x.taken}</td><td>${x.heal}</td>${rows.some(y=>y.ff)?`<td>${x.ff||0}${x.ffk?`<small class="dl">（KO×${x.ffk}）</small>`:''}</td>`:''}<td>${(r.tre||{})[x.id]||0}個</td><td>${x.deaths}回</td></tr>`).join('')}</tbody></table></div>
  <div class="row" style="justify-content:center">${S.isHost?'<button data-act="again">同じメンバーでもう一度</button>':''}<button class="ghost" data-act="title">タイトルへ</button></div></div></div>`}
 function vOver(){if(S.overRaid)return vRaidOver();const rk=[...S.players].sort((a,b)=>b.lives-a.lives),tie=rk[1]&&rk[1].lives===rk[0].lives;
  return`<div class="wrap"><div class="panel over"><h1>${tie?'引き分け！':esc(rk[0].name)+' の優勝！'}</h1><ol>${rk.map(p=>`<li>${esc(p.name)} <b style="color:var(--red)">♥${p.lives}</b></li>`).join('')}</ol>
@@ -1208,7 +1233,7 @@ $('#verTag').textContent=VERSION;
 const sndBtn=$('#snd'),sndDraw=()=>{sndBtn.textContent=SFX.on?'効果音 ON':'効果音 OFF';sndBtn.classList.toggle('off',!SFX.on)};sndDraw();
 sndBtn.addEventListener('click',()=>{SFX.on=!SFX.on;try{localStorage.setItem('ba-sfx',SFX.on?'1':'0')}catch(e){}sndDraw();sfx('ready')});
 document.addEventListener('pointerdown',()=>{if(SFX.on)actx()});
-window.__BA={simulate,ITEMS,S,H,HURT,BAL,SMOD,STRATS,botTurn,okStrat,adj,BOSSES,RAID};
+window.__BA={simulate,ITEMS,S,H,HURT,BAL,SMOD,STRATS,botTurn,okStrat,adj,BOSSES,RAID,getB:()=>B};
 render();
 }
 </script>
