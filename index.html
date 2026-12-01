@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>バッグ・アリーナ</title>
+<title>バッグ・アリーナ v30</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -161,6 +161,7 @@ button.on{outline:2px solid var(--acc)}
 @keyframes arw{0%{stroke-dashoffset:var(--len)}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes fade{to{opacity:0}}
 .plc{margin-left:6px;color:var(--acc)}
+.aim{display:flex;gap:6px;font-size:12px;line-height:1.4;align-items:baseline}.aim .al{flex:none;color:var(--mut);width:3.6em}.aim .ao,.aim .ai{min-width:0;display:flex;flex-wrap:wrap;gap:0 8px}.aim .ae{white-space:nowrap}.aim b{font-weight:800}
 .tag.hate{color:#ffb36b}.tag.strt{color:#1b1307;background:var(--acc);font-weight:800}
 .strat{margin:12px 0 0;padding:10px;border-radius:10px;background:#0003}.strat .hd{margin-bottom:6px}.strat p{margin:6px 0 0;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:36px;padding:0 12px;font-size:13px;background:var(--pn2);color:var(--ink);box-shadow:none;border:2px solid transparent}.chip.on{border-color:var(--acc);background:#3a3218;color:var(--acc)}
@@ -172,6 +173,7 @@ button.on{outline:2px solid var(--acc)}
 .hpnum{font-family:DotGothic16;font-size:22px;white-space:nowrap}
 .bar{height:14px;background:#0b1316;border-radius:7px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:linear-gradient(var(--grn),#3e9c5d);transition:width .2s}
+.starow{display:flex;align-items:center;gap:8px}.starow .bar{flex:1}.stl{font-size:12px;color:var(--acc);white-space:nowrap}.stl b{font-family:DotGothic16;font-size:15px;font-weight:400;display:inline-block;min-width:2.2em;text-align:right}
 .bar.sta{height:6px}.bar.sta i{background:var(--acc)}
 .stats{display:flex;flex-wrap:wrap;gap:4px}
 .tag{font-size:12px;border-radius:999px;padding:2px 8px;background:#0004;white-space:nowrap}
@@ -198,6 +200,14 @@ button.on{outline:2px solid var(--acc)}
 .dlg{max-width:360px;width:100%;text-align:center}.dlg h2{font-size:22px}
 .cdg{position:absolute;left:1px;bottom:1px;height:3px;width:0;max-width:calc(100% - 2px);border-radius:2px;background:var(--pc,#fff);box-shadow:0 0 0 1px #000a;z-index:3;pointer-events:none}
 .fighter.dead .cdg{display:none}
+.mini .it.spent{filter:grayscale(1) brightness(.45)}.mini .it.spent::after{content:"使用済";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;font-size:9px;font-weight:800;color:#fff;background:#000b;border-radius:3px;padding:1px 3px;white-space:nowrap}
+.grw{position:absolute;right:2px;bottom:21px;z-index:4;font-family:DotGothic16;font-size:11px;line-height:1;padding:2px 4px;border-radius:4px;background:#2f7a49;color:#eaffea;pointer-events:none}
+.mini .grw{font-size:9px;padding:1px 2px;right:1px;top:1px;bottom:auto}
+.dmgb{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:4;font-family:DotGothic16;font-size:10px;line-height:1;padding:1px 3px;border-radius:3px;background:#000c;color:#ffd9d4;white-space:nowrap;pointer-events:none}
+.dmgb.up{background:#7a1010;color:#fff}
+.rates{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rates span{background:#0003;border-radius:8px;padding:4px 8px;display:grid}.rates small{font-size:11px;color:var(--mut)}.rates b{font-family:DotGothic16;font-size:17px;font-weight:400;color:var(--acc)}
+.brk{font-size:13px;margin:4px 0}.brk b{font-family:DotGothic16;font-size:16px;font-weight:400;color:var(--acc)}
+.wst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 4px}.wst div{background:#0003;border-radius:8px;padding:6px 8px;display:grid}.wst small{font-size:11px}.wst b{font-family:DotGothic16;font-size:18px;font-weight:400}
 .dex{max-width:720px;max-height:88vh;display:flex;flex-direction:column;text-align:left}.dexbody{overflow:auto;padding-right:4px}
 .hdb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.odd{background:#0003;border-radius:10px;padding:10px;display:grid;gap:4px;justify-items:start}.odd b{font-family:DotGothic16;font-size:24px;font-weight:400}
@@ -208,6 +218,8 @@ button.on{outline:2px solid var(--acc)}
 .blog{margin-top:12px}.blog summary{cursor:pointer;font-weight:800;min-height:28px}
 #log{list-style:none;margin:8px 0 0;padding:0;max-height:220px;overflow:auto;font-size:13px}#log li{padding:3px 0;border-bottom:1px solid #ffffff10}
 #log time{display:inline-block;width:3.2em;color:var(--mut);font-family:DotGothic16}#log em{color:#ffde59;font-style:normal;font-weight:800}#log strong{color:var(--acc)}
+.ver{margin:8px 0 0;font-size:13px;color:var(--mut)}
+#verTag{position:fixed;left:10px;bottom:10px;z-index:5;font-size:12px;color:var(--mut);opacity:.7;pointer-events:none;font-family:DotGothic16}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -216,10 +228,13 @@ button.on{outline:2px solid var(--acc)}
 <body>
 <div id="app"></div>
 <div id="toast"></div>
+<div id="verTag" aria-hidden="true"></div>
 <div id="modal" hidden></div>
 <button id="snd" class="ghost sm snd" aria-label="効果音の切り替え"></button>
 <script>
 {
+// バージョン：更新するたびにここを上げる。ホストと参加者で違うと入室できない
+const VERSION='v30',VERSION_DATE='2026-12-01';
 const GW=6,GH=4,MAXR=15,STORE=8;
 // バトルの再生速度（シミュレーション時間に対する倍率）
 const SPEEDS=[[0.5,'ゆっくり'],[0.75,'ふつう'],[1.5,'はやい']],SPEED_DEF=0.75;
@@ -235,25 +250,26 @@ const STRATS={
 const SMOD={none:{},rush:{dmg:1.1,blk:.75},guard:{blk:1.4,heal:1.4,cd:1.15},taunt:{hate:1,all:1.3},hide:{hate:-.5,dmg:.7},hunt:{hunt:true,exec:1.1,kill:25}};
 const okStrat=(k,big)=>Object.hasOwn(STRATS,k)&&(big||!STRATS[k].big)?k:'none';
 // バランス用の定数
-const BAL={critCap:.6,dagCrit:.1,poiEvery:3000,poiDecay:0};
+// poiCap:毒の上限 / poiBlock:ブロックが毒を防ぐ割合 / vialSyn:毒の小瓶の隣の武器に付く毒
+const BAL={critCap:.6,dagCrit:.1,poiEvery:3000,poiDecay:0,poiCap:999,poiBlock:.5,vialSyn:1};
 const HURT={base:2,armorHp:30,armorBlk:2,rage:1,rageCap:10,drum:1150};
 const ITEMS={
- wsword:{n:'木の剣',w:1,h:2,c:3,t:1,k:'wpn',cd:1.5,d:[3,4],st:1,acc:.9,txt:'1.5秒ごとに3〜4ダメージ（スタミナ1）',syn:'砥石と隣り合わせ → 鉄の剣に合成'},
- dagger:{n:'短剣',w:1,h:1,c:5,t:1,k:'wpn',cd:1.2,d:[1,3],st:.5,acc:.95,crit:.25,txt:'1.2秒ごとに1〜3ダメージ。会心率25%（スタミナ0.5）',syn:'短剣どうしが隣り合うと会心率+10%（会心率は最大60%）。毒の小瓶と隣り合わせ → 毒牙ナイフに合成'},
+ wsword:{n:'木の剣',w:1,h:2,c:3,t:1,k:'wpn',cd:1.5,d:[3,4],st:1,acc:.9,txt:'1.5秒ごとに3〜4ダメージ',syn:'砥石と隣り合わせ → 鉄の剣に合成'},
+ dagger:{n:'短剣',w:1,h:1,c:5,t:1,k:'wpn',cd:1.2,d:[1,3],st:.5,acc:.95,crit:.25,txt:'1.2秒ごとに1〜3ダメージ。会心率25%',syn:'短剣どうしが隣り合うと会心率+10%（会心率は最大60%）。毒の小瓶と隣り合わせ → 毒牙ナイフに合成'},
  shield:{n:'木の盾',w:2,h:2,c:4,t:1,k:'def',every:3,block:6,txt:'3秒ごとにブロック+6',syn:'隣の防具1つごとにブロック量+1。木の盾2つを隣り合わせ → トゲの盾に合成'},
  banana:{n:'バナナ',w:1,h:1,c:3,t:1,k:'food',every:4,heal:4,stam:1,txt:'4秒ごとにHP+4、スタミナ+1',syn:'隣の食べ物1つごとに回復量+2。薬草と隣り合わせ → 霊薬に合成'},
  antidote:{n:'解毒草',w:1,h:1,c:3,t:1,k:'food',every:4,cure:2,txt:'4秒ごとに自分の毒を2減らす',syn:'毒デッキへの対策アイテム'},
  whet:{n:'砥石',w:1,h:1,c:3,t:1,k:'tool',txt:'隣にある武器のダメージ+1',syn:'木の剣と隣り合わせ → 鉄の剣に合成'},
  pouch:{n:'金貨袋',w:1,h:1,c:3,t:1,k:'gold',income:1,txt:'バッグに入れておくと毎ラウンド収入+1G',syn:'隣の金貨袋1つごとに、さらに収入+1G'},
- vial:{n:'毒の小瓶',w:1,h:1,c:4,t:1,k:'pot',every:5,poison:2,txt:'5秒ごとに相手に毒+2（毒は3秒ごとに数値ぶんダメージ。ブロック無視）',syn:'隣の武器は当たるたびに毒+1。短剣と隣り合わせ → 毒牙ナイフに合成'},
- isword:{n:'鉄の剣',w:1,h:3,c:7,t:2,k:'wpn',cd:1.9,d:[7,10],st:1.2,acc:.9,txt:'1.9秒ごとに7〜10ダメージ（スタミナ1.2）',syn:'手袋と隣り合わせ → 勇者の剣に合成'},
+ vial:{n:'毒の小瓶',w:1,h:1,c:4,t:1,k:'pot',every:5,poison:2,txt:'5秒ごとに相手に毒+2（毒は3秒ごとに数値ぶんダメージ。ブロックがあれば最大半分まで防げる）',syn:'隣の武器は当たるたびに毒+1。短剣と隣り合わせ → 毒牙ナイフに合成'},
+ isword:{n:'鉄の剣',w:1,h:3,c:7,t:2,k:'wpn',cd:1.9,d:[7,10],st:1.2,acc:.9,txt:'1.9秒ごとに7〜10ダメージ',syn:'手袋と隣り合わせ → 勇者の剣に合成'},
  fang:{n:'毒牙ナイフ',w:1,h:2,c:9,t:2,k:'wpn',cd:1.5,d:[2,3],st:1,acc:.92,onHitPoison:1,txt:'1.5秒ごとに2〜3ダメージ、当たると毒+1'},
  glove:{n:'手袋',w:1,h:1,c:5,t:2,k:'tool',txt:'隣にある武器の攻撃間隔-15%',syn:'鉄の剣と隣り合わせ → 勇者の剣に合成'},
  gem:{n:'魔石',w:1,h:1,c:5,t:2,k:'gem',txt:'隣にある武器・定期発動アイテムの発動間隔-15%'},
  banner:{n:'戦旗',w:1,h:2,c:5,t:2,k:'flag',txt:'同じ横の列にある武器すべてのダメージ+1',syn:'縦置きなら2列ぶん、横置きなら1列に効きます'},
  armor:{n:'革の鎧',w:2,h:2,c:6,t:2,k:'def',hp:30,startBlock:20,txt:'最大HP+30、戦闘開始時にブロック+20',syn:'隣の盾のブロック量+1'},
  herb:{n:'薬草',w:1,h:2,c:5,t:2,k:'food',every:5,regen:1,txt:'5秒ごとに再生+1（再生は2秒ごとに数値ぶん回復）',syn:'隣の食べ物1つごとに再生量+1。バナナと隣り合わせ → 霊薬に合成'},
- axe:{n:'戦斧',w:2,h:2,c:10,t:3,k:'wpn',cd:2.3,d:[13,17],st:2,acc:.85,txt:'2.3秒ごとに13〜17ダメージ（スタミナ2）'},
+ axe:{n:'戦斧',w:2,h:2,c:10,t:3,k:'wpn',cd:2.3,d:[13,17],st:2,acc:.85,txt:'2.3秒ごとに13〜17ダメージ'},
  spike:{n:'トゲの盾',w:2,h:2,c:9,t:3,k:'def',every:3,block:6,thorns:2,txt:'3秒ごとにブロック+6。ブロックで受けるたび相手に2ダメージ',syn:'隣の防具1つごとにブロック量+1'},
  elixir:{n:'霊薬',w:1,h:1,c:8,t:3,k:'pot',elixir:25,txt:'HPが半分を切ったら1回だけHP+25、毒を消す',syn:'隣のポーション1つごとに回復量+10'},
  staff:{n:'雷の杖',w:1,h:2,c:8,t:3,k:'wpn',cd:2.2,d:[8,11],st:2,acc:1,pierce:true,txt:'2.2秒ごとに8〜11ダメージ。ブロックを無視、必中'},
@@ -270,6 +286,8 @@ const ITEMS={
  thief:{n:'盗賊の手袋',w:1,h:1,c:5,t:2,k:'tool',sx:'hide',sxt:'確率20%',txt:'攻撃が当たるたび、10%の確率で1G盗む（1バトル最大3G。次のラウンドの収入になる）'},
  bow:{n:'狩人の弓',w:1,h:3,c:9,t:3,k:'wpn',cd:2,d:[10,14],st:1.2,acc:.9,sx:'hunt',sxt:'HPが半分以下の相手には必中、会心率+20%',txt:'2秒ごとに10〜14ダメージ'},
  trap:{n:'トラバサミ',w:1,h:1,c:5,t:2,k:'tool',sx:'hunt',sxt:'2回まで発動',txt:'最初に攻撃を当ててきた相手を3秒間行動不能にする（1人につき1バトル1回まで）'},
+ novice:{n:'見習いの剣',w:1,h:2,c:4,t:1,k:'wpn',cd:1.4,d:[2,3],st:.8,acc:.9,grow:{by:'hit',n:12,inc:1,cap:6},txt:'1.4秒ごとに2〜3ダメージ。攻撃を12回当てるごとにダメージ+1（最大+6）。成長はゲーム中ずっと残る'},
+ reaper:{n:'魂喰いの鎌',w:1,h:3,c:7,t:2,k:'wpn',cd:2,d:[5,7],st:1.3,acc:.9,grow:{by:'kill',n:1,inc:2,cap:10},txt:'2秒ごとに5〜7ダメージ。持ち主が相手を倒すたびにダメージ+2（最大+10）。成長はゲーム中ずっと残る'},
  hero:{n:'勇者の剣',w:1,h:3,c:14,t:3,k:'wpn',ns:true,cd:1.5,d:[9,12],st:1.5,acc:.95,crit:.15,txt:'1.5秒ごとに9〜12ダメージ。会心率15%',syn:'ショップには出ない合成限定アイテム'},
 };
 // 隣接シナジー：[効果を出す側, 受ける側, 効果]
@@ -277,7 +295,7 @@ const SYN=[
  [k=>k==='whet',k=>ITEMS[k].k==='wpn',m=>m.dmg++],
  [k=>k==='glove',k=>ITEMS[k].k==='wpn',m=>m.spd+=.15],
  [k=>k==='gem',k=>k!=='gem'&&(ITEMS[k].k==='wpn'||!!ITEMS[k].every),m=>m.spd+=.15],
- [k=>k==='vial',k=>ITEMS[k].k==='wpn',m=>m.poi++],
+ [k=>k==='vial',k=>ITEMS[k].k==='wpn',m=>m.poi+=BAL.vialSyn],
  [k=>k==='dagger',k=>k==='dagger',m=>m.crit+=BAL.dagCrit],
  [k=>ITEMS[k].k==='def',k=>!!ITEMS[k].block,m=>m.blk++],
  [k=>ITEMS[k].k==='food',k=>k==='banana',m=>m.heal+=2],
@@ -288,6 +306,8 @@ const SYN=[
  [k=>k==='ration',k=>ITEMS[k].k==='food',m=>m.spd+=.2],
 ];
 // 合成レシピ：A と B が隣り合っていると、次のラウンド開始時に C になる
+// 成長する武器：経験（当てた回数・倒した回数）からダメージの上乗せを出す
+const growOf=(key,xp,kills)=>{const g=ITEMS[key].grow;if(!g)return 0;const c=g.by==='hit'?(xp||0):(kills||0);return Math.min(g.cap,Math.floor(c/g.n)*g.inc)};
 const inRecipe=k=>RECIPES.some(([a,b])=>a===k||b===k);
 const RECIPES=[['wsword','whet','isword'],['dagger','vial','fang'],['shield','shield','spike'],['banana','herb','elixir'],['isword','glove','hero']];
 const GLY={taunt:'<circle cx="12" cy="12" r="8"/><path d="M8 10l2 1M16 10l-2 1M8 16q4-3 8 0"/>',gem:'<path d="M7 4h10l5 6-10 11L2 10z"/><path d="M2 10h20M9 4l3 6 3-6"/>',flag:'<path d="M6 21V3"/><path d="M6 4h12l-3 4 3 4H6"/>',wpn:'<path d="M14 4h6v6L9 21l-3-3z"/><path d="M4 16l4 4M3 21l2-2"/>',def:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',food:'<path d="M5 15c-1 2 0 4 3 4 5 0 10-4 11-11"/><path d="M5 15c4 2 10 1 14-7l1-3"/>',tool:'<path d="M4 15l9-9 5 5-9 9z"/><path d="M8 11l5 5"/>',gold:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10"/>',pot:'<path d="M9 3h6M10 3v5l-5 9a2.5 2.5 0 002 4h10a2.5 2.5 0 002-4l-5-9V3"/><path d="M7 15h10"/>'};
@@ -349,7 +369,7 @@ function simulate(bags,seed,round,strats=[]){
   f.traps=cnt('trap')*(on('hunt')?2:1);
   if(on('guard'))f.blk+=BK(30*cnt('tower'));
   for(const it of bag){const d=ITEMS[it.key],m=M[it.uid],rat=on('guard')&&d.k==='food'?.2*bag.filter(o=>o.key==='ration'&&adj(it,o)).length:0,sp=1-Math.min(m.spd+rat,.6),amp=1+m.amp,A=v=>Math.round(v*amp);f.max+=d.hp||0;f.blk+=BK(d.startBlock||0);f.thorns+=d.thorns||0;f.rageN+=d.hurtRage||0;f.hblk+=d.hurtBlk||0;
-   if(d.k==='wpn')f.items.push({uid:it.uid,key:it.key,d,wpn:true,dr:m.drum,cd:Math.max(400,d.cd*1000*sp*sm.cd),tm:0,bonus:m.dmg+allDmg,amp,poi:(d.onHitPoison||0)+m.poi,crit:Math.min(BAL.critCap,(d.crit||0)+m.crit+sm.crit+(it.key==='berserk'&&on('rush')?.1:0))});
+   if(d.k==='wpn')f.items.push({uid:it.uid,key:it.key,d,wpn:true,dr:m.drum,cd:Math.max(400,d.cd*1000*sp*sm.cd),tm:0,bonus:m.dmg+allDmg+(it.grow||0),amp,poi:(d.onHitPoison||0)+m.poi,crit:Math.min(BAL.critCap,(d.crit||0)+m.crit+sm.crit+(it.key==='berserk'&&on('rush')?.1:0))});
    else if(d.every)f.items.push({uid:it.uid,d,dr:m.drum,cd:d.every*1000*sp,tm:0,blk:d.block?BK(A(d.block+m.blk)):0,heal:d.heal?HL(A(d.heal+m.heal)):0,reg:d.regen?HL(A(d.regen+m.reg)):0,poison:d.poison?AL(A(d.poison)):0,cure:d.cure?A(d.cure):0});
    if(d.elixir)f.elix.push({uid:it.uid,used:false,v:HL(A(d.elixir+m.heal))})}
   f.hp=f.max;return f};
@@ -390,8 +410,9 @@ function simulate(bags,seed,round,strats=[]){
      let v=Math.round((d.d[0]+Math.floor(R()*(d.d[1]-d.d[0]+1))+it.bonus+f.rage+(it.key==='berserk'?Math.floor((f.max-f.hp)/15):0))*it.amp*f.dmgMul*(f.exec&&o.hp<o.max/2?f.exec:1)),crit=false;
      const cc=it.crit+(bowH?.2:0);if(cc&&R()<cc){v*=2;crit=true}
      let b=0;if(!d.pierce&&o.blk>0){b=Math.min(o.blk,v);o.blk-=b;v-=b}
-     o.hp-=v;if(it.poi)o.poi+=it.poi;
+     const alive=o.hp>0;o.hp-=v;if(it.poi)o.poi=Math.min(BAL.poiCap,o.poi+it.poi);
      log({e:'hit',side:s,tg,uid:it.uid,v,b,crit});
+     if(alive&&o.hp<=0)log({e:'kill',side:s,tg,uid:it.uid});
      hurt(tg);
      if(o.mirrorP&&R()<o.mirrorP){const rv=v+b;f.hp-=rv;log({e:'reflect',side:tg,tg:s,v:rv});elix(s)}
      if(o.traps>0&&!f.stunned&&o.hp>0){o.traps--;f.stunned=true;f.stunUntil=t+3000;log({e:'stun',side:tg,tg:s,v:3})}
@@ -403,7 +424,7 @@ function simulate(bags,seed,round,strats=[]){
      it.tm-=it.cd;
      if(it.blk){f.blk+=it.blk;log({e:'block',side:s,uid:it.uid,v:it.blk})}
      if(it.heal){const h=Math.min(it.heal,f.max-f.hp);f.hp+=h;f.st=Math.min(5,f.st+(d.stam||0));log({e:'heal',side:s,uid:it.uid,v:h})}
-     if(it.poison){const tg=pick(s);if(tg>=0){F[tg].poi+=it.poison;log({e:'poison',side:s,tg,uid:it.uid,v:it.poison})}}
+     if(it.poison){const tg=pick(s);if(tg>=0){F[tg].poi=Math.min(BAL.poiCap,F[tg].poi+it.poison);log({e:'poison',side:s,tg,uid:it.uid,v:it.poison})}}
      if(it.reg){f.reg+=it.reg;log({e:'regen',side:s,uid:it.uid,v:it.reg})}
      if(it.cure&&f.poi>0){const v=Math.min(it.cure,f.poi);f.poi-=v;log({e:'cure',side:s,uid:it.uid,v})}
     }
@@ -411,7 +432,8 @@ function simulate(bags,seed,round,strats=[]){
    }
   }
   if(t%BAL.poiEvery===0)F.forEach((f,s)=>{if(f.hp<=0||f.poi<=0)return;
-   f.hp-=f.poi;log({e:'ptick',side:s,v:f.poi});f.poi=Math.max(0,f.poi-BAL.poiDecay);elix(s)});
+   let pv=f.poi;if(BAL.poiBlock&&f.blk>0){const a=Math.min(f.blk,Math.floor(pv*BAL.poiBlock));f.blk-=a;pv-=a}
+   f.hp-=pv;log({e:'ptick',side:s,v:pv,b:f.poi-pv});f.poi=Math.max(0,f.poi-BAL.poiDecay);elix(s)});
   if(t%2000===0)F.forEach((f,s)=>{if(f.hp<=0)return;
    if(f.reg>0&&f.hp>0){const h=Math.min(f.reg,f.max-f.hp);if(h>0){f.hp+=h;log({e:'rtick',side:s,v:h})}}});
   if(t>30000&&t%1000===0){const v=(t-30000)/1000;F.forEach(f=>{if(f.hp>0)f.hp-=v});log({e:'fatigue',v})}
@@ -425,10 +447,10 @@ function simulate(bags,seed,round,strats=[]){
 // ---------- CPU ----------
 // 強さ：easy=気まぐれに買う / normal=高いものと武器を優先 / hard=戦い方を決めて、シナジーと合成を狙って配置
 const ARCH={
- dagger:{dagger:10,whet:6,glove:6,banner:6,horn:6,banana:4,elixir:4,shield:3,gem:3},
- sword:{wsword:8,whet:8,isword:10,glove:9,hero:12,berserk:8,horn:5,banner:6,shield:4,banana:4},
+ dagger:{novice:5,dagger:10,whet:6,glove:6,banner:6,horn:6,banana:4,elixir:4,shield:3,gem:3},
+ sword:{novice:6,reaper:6,wsword:8,whet:8,isword:10,glove:9,hero:12,berserk:8,horn:5,banner:6,shield:4,banana:4},
  poison:{fang:10,vial:9,dagger:6,herb:5,banana:4,elixir:5,shield:4,cloak:6,thief:5,ration:4,antidote:2},
- axe:{axe:10,shield:7,banana:6,whet:6,glove:5,armor:5,berserk:7,horn:5,herb:4},
+ axe:{reaper:5,axe:10,shield:7,banana:6,whet:6,glove:5,armor:5,berserk:7,horn:5,herb:4},
  staff:{staff:10,gem:9,bow:8,trap:6,banana:5,herb:4,armor:5,shield:4,elixir:4},
  tank:{armor:9,shield:9,spike:10,tower:9,mirror:8,isword:8,whet:5,herb:6,ration:5,flashy:8,bell:6,trap:5,elixir:5,antidote:4},
 };
@@ -502,6 +524,8 @@ const ART={
  thief:'<path d="M6 21v-8L4.5 9.5c-.6-1.5 1.4-2.5 2.3-1.1L8.5 11V4.5c0-1.6 2.4-1.6 2.4 0V10V3.5c0-1.6 2.4-1.6 2.4 0V10V4.5c0-1.6 2.4-1.6 2.4 0V11V6.5c0-1.6 2.4-1.6 2.4 0V15c0 3-1.5 6-3.5 6z" fill="#3f4552"/><path d="M6 18h11.8" stroke="#1a1d24" stroke-width="1.6"/><circle cx="18" cy="17.5" r="4" fill="#ffd24a"/><path d="M18 15.5v4" stroke="#b8860b" stroke-width="1"/>',
  bow:'<path d="M7 3c14 10 14 56 0 66" stroke="#8a5a2b" stroke-width="3.5"/><path d="M7 3v66" stroke="#e6e0d0" stroke-width="1"/><path d="M4 36h18" stroke="#c9a23a" stroke-width="1.6"/><path d="M21 33l3 3-3 3z" fill="#c9d0d6"/><path d="M5 33.5L2.5 36 5 38.5" stroke="#d9443a" stroke-width="1.6"/><rect x="11" y="31" width="4" height="10" rx="1.5" fill="#5a3518"/>',
  trap:'<path d="M3 17h18v3H3z" fill="#6b737c"/><path d="M4 17L6 8l2 5 2-6 2 6 2-6 2 5 2-5 2 9z" fill="#c4cdd5"/><circle cx="12" cy="18.5" r="2" fill="#3a3f4a"/><path d="M1 21.5l3-2M23 21.5l-3-2" stroke="#3a3f4a" stroke-width="1.6"/>',
+ novice:'<path d="M12 4l3.5 5v22h-7V9z" fill="#c9d3dc"/><path d="M12 8v22" stroke="#8a99a8" stroke-width="1"/><rect x="5" y="31" width="14" height="4" rx="2" fill="#8a6a3a"/><rect x="10" y="35" width="4" height="8" fill="#6b4a2a"/><path d="M10 37h4M10 40h4" stroke="#3d220c" stroke-width=".8"/><circle cx="12" cy="45" r="2" fill="#8a6a3a"/><path d="M16.5 3l.7 1.6 1.7.7-1.7.7-.7 1.6-.7-1.6-1.7-.7 1.7-.7z" fill="#7ddc6a" stroke="none"/>',
+ reaper:'<path d="M12 6v64" stroke="#3a2a40" stroke-width="3"/><path d="M12 7C5 6 1 11 1 18c3-4 7-5 11-5z" fill="#c8c0d8"/><path d="M12 7c4 0 8 2 10 5-3 0-6-1-10-1z" fill="#9a8fb0"/><path d="M2.5 16c2-3 5-4 8-4" stroke="#fff" stroke-width="1"/><circle cx="12" cy="40" r="3" fill="#8a46e8"/><circle cx="12" cy="40" r="1.2" fill="#e6d4ff" stroke="none"/><path d="M9 66h6" stroke="#8a46e8" stroke-width="2"/>',
  hero:'<path d="M12 1l5.5 7V49h-11V8z" fill="#c4e8ff"/><path d="M12 6v42" stroke="#5aa9e6" stroke-width="1.6"/><path d="M15 10l.9 2.6.9-2.6-.9-.9z" fill="#fff" stroke="none"/><path d="M1.5 49h21L21 51.5 18 54H6L3 51.5z" fill="#f0b93a"/><circle cx="12" cy="51.5" r="2" fill="#d9443a"/><rect x="9.6" y="54" width="4.8" height="11" fill="#2f4f9a"/><path d="M9.6 57h4.8M9.6 60.5h4.8" stroke="#f0b93a" stroke-width="1"/><path d="M12 65l3.5 3.5L12 72l-3.5-3.5z" fill="#f0b93a"/>',
  flashy:'<path d="M14 8l6 3h8l6-3 9 6-4 9-3-1v18c0 2-2 4-4 4H16c-2 0-4-2-4-4V22l-3 1-4-9z" fill="#e0a526"/><path d="M17 22h14v18H17z" fill="#d9443a"/><path d="M24 24l2 4 4.5.6-3.3 3 .9 4.4-4.1-2.2-4.1 2.2.9-4.4-3.3-3 4.5-.6z" fill="#ffe08a"/><path d="M20 11c0 4 8 4 8 0" fill="#b8860b"/><path d="M33 9c2-5 7-6 10-4-3 1-5 3-6 6z" fill="#ff6aa8"/>',
  mask:'<path d="M3 6c6-3 12-3 18 0 0 7-2 14-9 16C5 20 3 13 3 6z" fill="#6b3fa0"/><path d="M6.5 10.5l4 1.5-1 2-3-1.5zM17.5 10.5l-4 1.5 1 2 3-1.5z" fill="#ff5252"/><path d="M8.5 17c2 1.5 5 1.5 7 0" stroke="#e6d4ff" stroke-width="1.4"/><path d="M12 3.5v3" stroke="#e6d4ff" stroke-width="1.2"/>',
@@ -556,13 +580,19 @@ function broadcast(m){for(const id in conns){const c=conns[id];if(c.open)c.send(
 const pub=()=>H.players.map(p=>({id:p.id,name:p.name,lives:Math.max(0,p.lives),bot:!!p.bot,rd:!!p.ready}));
 const humans=()=>H.players.filter(p=>!p.bot&&p.lives>0&&p.online!==false);
 function hLobby(){broadcast({t:'lobby',players:pub(),code:S.code,shopTime:H.shopTime,speed:H.speed})}
-function hStart(){const n=H.players.length;H.players.forEach(p=>{p.lives=5+(n-2)*3;p.bag=[];if(p.bot)p.bs={gold:0}});H.round=1;hShop()}
+// 成長の正式な記録はホストが持つ（参加者の申告は使わない）
+function applyGrowth(p){const g=(H.growth||{})[p.id]||{};p.bag.forEach(it=>{const r=g[it.uid];it.xp=r?r.xp:0;it.kills=r?r.kills:0;it.grow=growOf(it.key,it.xp,it.kills)})}
+function recordGrowth(al,ev){H.growth=H.growth||{};al.forEach((p,i)=>{const g=H.growth[p.id]=H.growth[p.id]||{};
+  const kills=ev.filter(e=>e.e==='kill'&&e.side===i).length;
+  p.bag.forEach(it=>{const d=ITEMS[it.key];if(!d.grow)return;const r=g[it.uid]=g[it.uid]||{xp:0,kills:0};r.xp+=ev.filter(e=>e.e==='hit'&&e.side===i&&e.uid===it.uid).length;r.kills+=kills})})}
+function hStart(){H.growth={};const n=H.players.length;H.players.forEach(p=>{p.lives=5+(n-2)*3;p.bag=[];if(p.bot)p.bs={gold:0}});H.round=1;hShop()}
 function hShop(){clearTimeout(H.timer);H.phase='shop';H.players.forEach(p=>{p.ready=false;p.got=false;if(p.bot&&p.lives>0)botTurn(p,H.round)});
  const dur=H.shopTime*1000;broadcast({t:'shop',round:H.round,dur,players:pub()});H.timer=setTimeout(hCollect,dur+400)}
 function hCollect(){if(H.phase!=='shop')return;clearTimeout(H.timer);H.phase='collect';broadcast({t:'collect'});H.timer=setTimeout(hBattle,4000)}
 function hBattle(){if(H.phase!=='collect')return;clearTimeout(H.timer);H.phase='battle';
+ H.players.forEach(p=>{if(p.bot)applyGrowth(p)});
  const al=H.players.filter(p=>p.lives>0),bigB=al.length>=3,strats=al.map(p=>okStrat(p.strat||'none',bigB)),r=simulate(al.map(p=>p.bag),(Math.random()*4294967296)>>>0,H.round,strats);
- al.forEach((p,i)=>{p.lives-=r.place[i]-1;if(p.bot&&r.steal[i])p.bs.gold+=r.steal[i]});
+ al.forEach((p,i)=>{p.lives-=r.place[i]-1;if(p.bot&&r.steal[i])p.bs.gold+=r.steal[i]});recordGrowth(al,r.ev);
  const match={ids:al.map(p=>p.id),bags:al.map(p=>p.bag),strats,ev:r.ev,place:r.place,dur:r.dur},wait=r.dur/H.speed+CONFIRM_MAX;
  broadcast({t:'battle',round:H.round,match,speed:H.speed,players:pub()});
  H.players.forEach(p=>p.watched=false);H.early=false;
@@ -575,8 +605,9 @@ function hostHandle(id,m){const p=H.players.find(q=>q.id===id);if(!p||!m)return;
   const need=H.players.filter(q=>!q.bot&&q.online!==false&&q.lives>0);
   broadcast({t:'confirm',round:H.round,wait:need.filter(q=>!q.watched).map(q=>q.id)});
   if(!H.early&&need.every(q=>q.watched)){H.early=true;clearTimeout(H.timer);H.timer=setTimeout(H.next,400)}}
- else if(m.t==='build'&&(H.phase==='collect'||H.phase==='shop')){p.bag=cleanBag(m.bag);p.strat=String(m.strat||'none');p.got=true;if(H.phase==='collect'&&humans().every(q=>q.got))hBattle()}}
-function hJoin(c,name){
+ else if(m.t==='build'&&(H.phase==='collect'||H.phase==='shop')){p.bag=cleanBag(m.bag);applyGrowth(p);p.strat=String(m.strat||'none');p.got=true;if(H.phase==='collect'&&humans().every(q=>q.got))hBattle()}}
+function hJoin(c,name,ver){
+ if(ver!==VERSION){c.send({t:'err',msg:`ゲームのバージョンが違います（ホスト ${VERSION}／あなた ${ver?String(ver).slice(0,10):'不明'}）。ページを再読み込みしてから、もう一度参加してください。`});setTimeout(()=>c.close(),600);return}
  if(H.phase!=='lobby'||H.players.length>=4){c.send({t:'err',msg:H.phase!=='lobby'?'ゲームはもう始まっています':'満員です（最大4人）'});setTimeout(()=>c.close(),600);return}
  conns[c.peer]=c;H.players.push({id:c.peer,name:String(name||'').slice(0,10)||'ゲスト',lives:0,online:true});c.send({t:'welcome',id:c.peer});hLobby()}
 function hLeave(id){delete conns[id];const p=H.players.find(q=>q.id===id);if(!p)return;
@@ -591,7 +622,7 @@ function hostRoom(){
  H.players=[{id:'host',name:S.name,lives:0}];H.phase='lobby';render();
  peer=new Peer('bagarena-'+code.toLowerCase());
  peer.on('open',()=>hLobby());
- peer.on('connection',c=>{c.on('data',m=>{if(m&&m.t==='join')hJoin(c,m.name);else hostHandle(c.peer,m)});c.on('close',()=>hLeave(c.peer))});
+ peer.on('connection',c=>{c.on('data',m=>{if(m&&m.t==='join')hJoin(c,m.name,m.ver);else hostHandle(c.peer,m)});c.on('close',()=>hLeave(c.peer))});
  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostRoom()}else if(S.screen==='wait'){S.err='接続エラー: '+e.type;leave(true)}else toast('通信エラー: '+e.type)});
 }
 function joinRoom(){
@@ -600,7 +631,7 @@ function joinRoom(){
  if(noLib())return;readName();Object.assign(S,{isHost:false,code,err:'',screen:'wait',waitMsg:'部屋に接続しています…'});render();
  peer=new Peer();
  peer.on('open',()=>{hostConn=peer.connect('bagarena-'+code.toLowerCase(),{reliable:true});
-  hostConn.on('open',()=>hostConn.send({t:'join',name:S.name}));
+  hostConn.on('open',()=>hostConn.send({t:'join',name:S.name,ver:VERSION}));
   hostConn.on('data',onMsg);
   hostConn.on('close',()=>{if(S.screen!=='title'){S.err='ホストとの接続が切れました';leave(true)}})});
  peer.on('error',e=>{S.err=e.type==='peer-unavailable'?'部屋が見つかりません。コードを確認してください':'接続エラー: '+e.type;leave(true)});
@@ -627,9 +658,10 @@ const big=()=>S.players.filter(p=>p.lives>0).length>=3;
 // 取り置き：hold[i] が true の枠は、入れ替えや次のラウンドでもそのまま残す
 const keepHeld=fresh=>fresh.map((k,i)=>S.hold[i]&&S.shop[i]?S.shop[i]:k);
 function startShop(m){S.players=m.players;S.round=m.round;
- let made=[],bonus=0;if(m.round===1){S.gold=12;S.bag=[];S.store=[];S.shop=[];S.hold=[];S.strat='none';S.bonus=0}else{made=craft(S.bag,S.store);S.gold+=income(S.bag);bonus=S.bonus;S.gold+=bonus;S.bonus=0}
+ let made=[],bonus=0;if(m.round===1){S.gold=12;S.bag=[];S.store=[];S.growMsg=[];S.shop=[];S.hold=[];S.strat='none';S.bonus=0}else{made=craft(S.bag,S.store);S.gold+=income(S.bag);bonus=S.bonus;S.gold+=bonus;S.bonus=0}
  S.strat=okStrat(S.strat,big());
  Object.assign(S,{shop:keepHeld(rollShop(m.round,big())),timerEnd:Date.now()+m.dur,ready:false,locked:false,sel:null,screen:'shop'});B=null;render();
+ if(S.growMsg&&S.growMsg.length){const g=S.growMsg.join('、');S.growMsg=[];setTimeout(()=>toast('成長！ '+g),1800)}
  if(bonus)setTimeout(()=>toast('ボーナス +'+bonus+'G（潜伏・盗賊の手袋）'),900);
  if(made.length)setTimeout(()=>sfx('craft'),150);if(made.length)setTimeout(()=>toast('合成！ '+made.map(k=>ITEMS[k].n).join('、')+' ができました'),200)}
 function findItem(u){if(!u)return null;let it=S.bag.find(o=>o.uid===u);if(it)return{it,where:'bag'};it=S.store.find(o=>o.uid===u);return it?{it,where:'store'}:null}
@@ -650,11 +682,36 @@ function placeSel(e){const f=findItem(S.sel);if(!f||S.locked)return;const br=$('
  const x=Math.floor((e.clientX-br.left)/c),y=Math.floor((e.clientY-br.top)/c);
  if(!fits(S.bag,f.it,x,y,f.it.r))return toast('そこには置けません');
  if(f.where==='store'){S.store=S.store.filter(o=>o!==f.it);S.bag.push(f.it)}f.it.x=x;f.it.y=y;sfx('place');render()}
+// 1秒あたりの性能（戦闘計算と同じ式。スタミナ切れは「実質」で反映）
+function bagRates(bag,strat){const{M}=mods(bag),sm=Object.assign({dmg:1,blk:1,heal:1,cd:1,all:1,crit:0},SMOD[strat]||{});
+ const allDmg=bag.reduce((s,o)=>s+(ITEMS[o.key].allDmg||0),0),R={dps:0,stUse:0,stGain:0,bps:0,hps:0,pps:0,rps:0,cps:0,per:{}};
+ for(const it of bag){const d=ITEMS[it.key],m=M[it.uid],amp=1+m.amp,rat=strat==='guard'&&d.k==='food'?.2*bag.filter(o=>o.key==='ration'&&adj(it,o)).length:0,sp=1-Math.min(m.spd+rat,.6),q={};
+  if(d.k==='wpn'){const cd=Math.max(.4,d.cd*sp*sm.cd),avg=((d.d[0]+d.d[1])/2+m.dmg+allDmg+(it.grow||0))*amp*sm.dmg*sm.all,crit=Math.min(BAL.critCap,(d.crit||0)+m.crit+sm.crit+(it.key==='berserk'&&strat==='rush'?.1:0));
+   q.dps=avg*(d.pierce?1:d.acc)*(1+crit)/cd;q.st=d.st/cd;q.poi=((d.onHitPoison||0)+m.poi)*(d.pierce?1:d.acc)/cd;R.dps+=q.dps;R.stUse+=q.st;R.pps+=q.poi}
+  else if(d.every){const cd=d.every*sp;if(d.block)R.bps+=q.bps=(d.block+m.blk)*amp*sm.blk*sm.all/cd;if(d.heal)R.hps+=q.hps=(d.heal+m.heal)*amp*sm.heal*sm.all/cd;
+   if(d.stam)R.stGain+=q.stg=d.stam/cd;if(d.poison)R.pps+=q.poi=d.poison*amp*sm.all/cd;if(d.regen)R.rps+=q.rps=(d.regen+m.reg)*amp*sm.heal*sm.all/cd;if(d.cure)R.cps+=q.cps=d.cure*amp/cd}
+  R.per[it.uid]=q}
+ R.stRegen=1+R.stGain;R.f=R.stUse>R.stRegen?R.stRegen/R.stUse:1;R.eff=R.dps*R.f;return R}
+const f1=v=>v.toFixed(1);
+function rateChips(q){const c=[];if(q.dps)c.push(['DPS',f1(q.dps)]);if(q.st)c.push(['スタミナ消費',f1(q.st)+'/秒']);if(q.bps)c.push(['毎秒ブロック',f1(q.bps)]);if(q.hps)c.push(['毎秒回復',f1(q.hps)]);
+ if(q.poi)c.push(['毎秒の毒付与',f1(q.poi)]);if(q.rps)c.push(['毎秒の再生付与',f1(q.rps)]);if(q.cps)c.push(['毎秒の解毒',f1(q.cps)]);if(q.stg)c.push(['スタミナ回復',f1(q.stg)+'/秒']);
+ return c.length?`<div class="rates">${c.map(([a,b])=>`<span><small>${a}</small><b>${b}</b></span>`).join('')}</div>`:''}
+// アイテム1つの「秒あたり」表示。バッグ内の補助アイテムは、あるとき／ないときの差（寄与）を出す
+function rateHTML(bag,strat,it){const d=ITEMS[it.key],R=bagRates(bag,strat),q=R.per[it.uid]||{};
+ if(d.k==='wpn'||d.every){let h=rateChips(q);if(d.k==='wpn'&&R.f<1)h+=`<p class="mut">バッグ全体でスタミナが足りないため、実際は約${Math.round(R.f*100)}%の手数になります。</p>`;return h}
+ if(bag.length<2)return'<p class="mut">単体では1秒あたりの効果はありません（隣のアイテムを強化します）。</p>';
+ const R0=bagRates(bag.filter(o=>o!==it),strat),df={dps:R.eff-R0.eff,bps:R.bps-R0.bps,hps:R.hps-R0.hps,poi:R.pps-R0.pps,rps:R.rps-R0.rps,cps:R.cps-R0.cps},c=[];
+ const sg=v=>(v>0?'+':'')+f1(v);if(Math.abs(df.dps)>=.05)c.push(['バッグ全体のDPS',sg(df.dps)]);if(Math.abs(df.bps)>=.05)c.push(['毎秒ブロック',sg(df.bps)]);if(Math.abs(df.hps)>=.05)c.push(['毎秒回復',sg(df.hps)]);
+ if(Math.abs(df.poi)>=.05)c.push(['毎秒の毒付与',sg(df.poi)]);if(Math.abs(df.rps)>=.05)c.push(['毎秒の再生付与',sg(df.rps)]);if(Math.abs(df.cps)>=.05)c.push(['毎秒の解毒',sg(df.cps)]);
+ return c.length?`<div class="rates">${c.map(([a,b])=>`<span><small>${a}</small><b>${b}</b></span>`).join('')}</div><p class="mut">このアイテムがあることで増える量です。</p>`:'<p class="mut">今の配置では、1秒あたりの数値への寄与はありません。</p>'}
+const soloRate=k=>rateHTML([{uid:'solo',key:k,x:0,y:0,r:false}],'none',{uid:'solo',key:k});
 function synInfo(it){const{M,L}=mods(S.bag),out=[];
  const got=modText(M[it.uid]);if(got)out.push('受けている効果：'+got);
  const gave=L.filter(([a])=>a===it).length;if(gave)out.push(`${gave}個のアイテムを強化中`);
  const cp=craftPairs(S.bag).find(([a,b])=>a===it||b===it);if(cp)out.push(`次のラウンド開始時に「${ITEMS[cp[2]].n}」に合成されます`);
  if(it.lock)out.push('合成ロック中：このアイテムは合成されません');
+ const gd=ITEMS[it.key].grow;if(gd){const c=gd.by==='hit'?(it.xp||0):(it.kills||0),cur=it.grow||0;
+  out.push(cur>=gd.cap?`成長：+${cur}（最大）`:`成長：+${cur}（次の+${gd.inc}まで あと${gd.n-c%gd.n}回${gd.by==='hit'?'当てる':'倒す'}）`)}
  return out.join('<br>')}
 function linksSVG(bag){const{L}=mods(bag),seen=new Set(),ctr=it=>{const d=dim(it);return[it.x+d.w/2,it.y+d.h/2]};let s='';
  const seg=(a,b,c)=>{const[p,q]=[ctr(a),ctr(b)];return`<line class="${c}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/><circle class="${c}" cx="${p[0]}" cy="${p[1]}" r=".09"/><circle class="${c}" cx="${q[0]}" cy="${q[1]}" r=".09"/>`};
@@ -664,12 +721,12 @@ function linksSVG(bag){const{L}=mods(bag),seen=new Set(),ctr=it=>{const d=dim(it
 
 // ---------- 描画 ----------
 const LOCK='<svg class="lock" viewBox="0 0 24 24" aria-label="合成ロック中"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
-const tileHTML=(it,inBag)=>{const d=ITEMS[it.key],{w,h}=dim(it);return`<div data-sx="${d.sx||''}" class="it k-${d.k} r${rar(d)}${S.screen==='shop'&&d.sx&&d.sx===S.strat?' sxm':''}${S.sel===it.uid?' sel':''}${it.lock?' lk':''}" data-uid="${it.uid}" style="--w:${w};--h:${h}${inBag?`;left:calc(var(--c)*${it.x});top:calc(var(--c)*${it.y})`:''}">${artHTML(it)}<b>${d.n}</b>${inBag&&S.screen==='shop'&&!S.locked&&inRecipe(it.key)&&(it.lock||S.cpSet&&S.cpSet.has(it.uid)||S.sel===it.uid)?`<button class="lockbtn${it.lock?' on':''}" data-act="lockit" data-u="${it.uid}" aria-pressed="${!!it.lock}" aria-label="${it.lock?'合成ロックを解除':'合成ロック'}" title="${it.lock?'合成ロックを解除':'合成ロック（このアイテムを合成させない）'}">${LOCK}</button>`:it.lock?LOCK:''}${S.screen==='shop'&&!S.locked&&S.sel===it.uid&&d.w!==d.h?`<button class="rotbtn" data-act="rotit" data-u="${it.uid}" aria-label="回転" title="回転（ダブルタップ・右クリック・Rキーでも）"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>`:''}</div>`};
+const tileHTML=(it,inBag)=>{const d=ITEMS[it.key],{w,h}=dim(it);return`<div data-sx="${d.sx||''}" class="it k-${d.k} r${rar(d)}${S.screen==='shop'&&d.sx&&d.sx===S.strat?' sxm':''}${S.sel===it.uid?' sel':''}${it.lock?' lk':''}" data-uid="${it.uid}" style="--w:${w};--h:${h}${inBag?`;left:calc(var(--c)*${it.x});top:calc(var(--c)*${it.y})`:''}">${artHTML(it)}<b>${d.n}</b>${d.grow?`<span class="grw">+${it.grow||0}</span>`:''}${inBag&&S.screen==='shop'&&!S.locked&&inRecipe(it.key)&&(it.lock||S.cpSet&&S.cpSet.has(it.uid)||S.sel===it.uid)?`<button class="lockbtn${it.lock?' on':''}" data-act="lockit" data-u="${it.uid}" aria-pressed="${!!it.lock}" aria-label="${it.lock?'合成ロックを解除':'合成ロック'}" title="${it.lock?'合成ロックを解除':'合成ロック（このアイテムを合成させない）'}">${LOCK}</button>`:it.lock?LOCK:''}${S.screen==='shop'&&!S.locked&&S.sel===it.uid&&d.w!==d.h?`<button class="rotbtn" data-act="rotit" data-u="${it.uid}" aria-label="回転" title="回転（ダブルタップ・右クリック・Rキーでも）"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>`:''}</div>`};
 const pillsHTML=list=>list.map(p=>`<span class="pill${p.lives<=0?' out':''}${p.id===S.me?' me':''}">${esc(p.name)} <b>♥${p.lives}</b>${p.rd?' ✓':''}</span>`).join('');
 const nm=id=>(S.players.find(p=>p.id===id)||{name:'?'}).name;
 const secs=()=>Math.max(0,Math.ceil((S.timerEnd-Date.now())/1000));
 const HERO=`<svg class="pack" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="188" rx="72" ry="9" fill="#0006"/><path d="M68 66c0-34 64-34 64 0" fill="none" stroke="#55361d" stroke-width="11"/><g transform="rotate(20 140 60)"><rect x="135" y="8" width="11" height="74" rx="4" fill="#dbe3ea"/><rect x="124" y="76" width="33" height="8" rx="3" fill="#6b4a2a"/><rect x="137" y="84" width="7" height="16" rx="2" fill="#3b2614"/></g><path d="M52 58h18v10l10 20H42l10-20z" fill="#b993ec"/><rect x="50" y="52" width="22" height="8" rx="3" fill="#7d5aa8"/><rect x="34" y="64" width="132" height="120" rx="28" fill="#7b4f2c"/><rect x="42" y="72" width="116" height="104" rx="22" fill="none" stroke="#e0a865" stroke-width="3" stroke-dasharray="7 6"/><path d="M36 96q64-34 128 0v26q-64 24-128 0z" fill="#55361d"/><rect x="88" y="108" width="24" height="20" rx="4" fill="#f0b93a"/><rect x="95" y="114" width="10" height="8" rx="2" fill="#55361d"/><rect x="52" y="142" width="96" height="30" rx="10" fill="#6a4325"/><path d="M60 64q4 8 0 16" stroke="#fff3" stroke-width="4" fill="none"/></svg>`;
-function vTitle(){return`<div class="wrap"><div class="hero">${HERO}<div><h1>バッグ・アリーナ</h1><p class="lead">バッグにアイテムを詰めて、あとは自動で殴り合い。<br>友だちと2〜4人でリアルタイム対戦。</p></div></div>
+function vTitle(){return`<div class="wrap"><div class="hero">${HERO}<div><h1>バッグ・アリーナ</h1><p class="lead">バッグにアイテムを詰めて、あとは自動で殴り合い。<br>友だちと2〜4人でリアルタイム対戦。</p><p class="ver">バージョン ${VERSION}（${VERSION_DATE}）</p></div></div>
 <div class="panel form"><label>なまえ<input id="nm" maxlength="10" value="${esc(S.name)}" placeholder="プレイヤー"></label>
 <div class="row"><button data-act="host">部屋を作る</button><button class="ghost" data-act="dex">図鑑</button></div>
 <div class="row"><input id="code" maxlength="4" placeholder="部屋コード（4文字）" autocapitalize="characters" autocomplete="off"><button class="ghost" data-act="join">参加する</button></div>
@@ -680,6 +737,7 @@ ${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div>
 <li>時間切れか全員が「準備完了」でバッグが確定し、全員同時にオートバトル。</li>
 <li>順位に応じてライフ♥が減ります（1位±0、2位−1、3位−2…）。0で脱落、最後まで残った人の優勝（最大15ラウンド）。</li>
 <li>買い物中に「作戦」（突撃・籠城・挑発・潜伏・狩人）を1つ選べます。バトル開始時に全員に公開されます。アイテム・合成レシピ・作戦の一覧は「図鑑」で見られます。</li>
+<li>毒は3秒ごとに、溜まった数値ぶんのダメージを与えます。ブロックがあれば、そのうち最大半分をブロックで防げます。</li>
 <li>【突撃時】のような印のあるアイテムは、その作戦を選んでいると追加効果が発動します。</li>
 <li>3人以上のときは、攻撃先は「ヘイト」に比例したランダム。挑発アイテムはヘイトが上がって狙われやすくなる代わりに強力です。</li>
 <li>武器はスタミナを使って自動で攻撃。多くのアイテムは隣り合わせると強化しあいます（金の点線）。</li>
@@ -687,7 +745,7 @@ ${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div>
 <li>倉庫のアイテムは戦闘に使われません。売ると半額が戻ります。ラウンドが進むとレア・伝説のアイテムが出ます。</li></ul></details></div>`}
 function vWait(){return`<div class="wrap"><div class="panel lobby"><p class="px big">${esc(S.waitMsg)}</p><button class="ghost" data-act="title">やめる</button></div></div>`}
 function vLobby(){return`<div class="wrap"><div class="panel lobby"><h2>部屋コード</h2><div class="code px">${esc(S.code)}</div><button class="ghost sm" data-act="copy">コードをコピー</button>
-<p class="mut">友だちはタイトル画面でこのコードを入れて「参加する」（2〜4人）</p>
+<p class="mut">友だちはタイトル画面でこのコードを入れて「参加する」（2〜4人）<br>全員が同じバージョン（${VERSION}）である必要があります</p>
 <ul class="plist">${S.players.map(p=>`<li>${esc(p.name)}${p.id===S.me?' （あなた）':''}</li>`).join('')}</ul>
 ${S.isHost?`<label>買い物の制限時間 <select id="st">${[30,45,60,90].map(v=>`<option value="${v}"${v==S.shopTime?' selected':''}>${v}秒</option>`).join('')}</select></label><label style="margin-left:12px">バトルの速さ <select id="sp">${SPEEDS.map(([v,l])=>`<option value="${v}"${v==S.speed?' selected':''}>${l}</option>`).join('')}</select></label><div class="row" style="justify-content:center"><button data-act="start"${S.players.length<2?' disabled':''}>ゲーム開始</button></div>`:'<p>ホストの開始を待っています…</p>'}
 <div class="row" style="justify-content:center"><button class="ghost sm" data-act="title">退出</button></div></div></div>`}
@@ -698,7 +756,7 @@ const quitBtn=()=>`<button class="ghost sm quit" data-act="dex">図鑑</button><
 const dexPic=k=>{const d=ITEMS[k];return`<span class="dexpic"><span class="it k-${d.k} r${rar(d)}" style="--w:${d.w};--h:${d.h}">${artHTML({key:k})}</span></span>`};
 function openDex(tab){const m=$('#modal'),T=tab||'items';
  const items=[1,2,3,4].map(r=>{const ks=Object.keys(ITEMS).filter(k=>rar(ITEMS[k])===r);return`<h3 class="dexh"><span class="rk r${r}">${TIER[r]}</span></h3>`+ks.map(k=>{const d=ITEMS[k];
-  return`<div class="dexrow">${dexPic(k)}<div><b>${d.n}</b> <small>${d.ns?'合成のみ':d.c+'G'}・${d.w}×${d.h}マス${d.k==='taunt'||d.big?'・3人以上のときだけ':''}</small><p>${d.txt}</p>${sxHTML(d,false)}${d.syn?`<p class="syn">${d.syn}</p>`:''}</div></div>`}).join('')}).join('');
+  return`<div class="dexrow">${dexPic(k)}<div><b>${d.n}</b> <small>${d.ns?'合成のみ':d.c+'G'}・${d.w}×${d.h}マス${d.k==='taunt'||d.big?'・3人以上のときだけ':''}</small><p>${itemTxt(d)}</p>${d.k==='wpn'||d.every?soloRate(k):''}${sxHTML(d,false)}${d.syn?`<p class="syn">${d.syn}</p>`:''}</div></div>`}).join('')}).join('');
  const recipes=RECIPES.map(([a,b,c])=>`<div class="dexrec">${dexPic(a)}<span>${ITEMS[a].n}</span><b>＋</b>${dexPic(b)}<span>${ITEMS[b].n}</span><b>→</b>${dexPic(c)}<span class="w">${ITEMS[c].n}</span></div>`).join('')+'<p class="mut">2つをバッグ内で隣り合わせに置くと、次のラウンド開始時に合成されます。「合成ロック」したアイテムは合成されません。</p>';
  const strats=Object.entries(STRATS).map(([sk,v])=>{const its=Object.keys(ITEMS).filter(k=>ITEMS[k].sx===sk);return`<div class="dexrow"><div><b>${v.n}</b>${v.big?' <small>3人以上のときだけ</small>':''}<p>${v.txt}</p>${its.length?`<p class="sx">相性のいいアイテム：${its.map(k=>ITEMS[k].n).join('・')}</p>`:''}</div></div>`}).join('')+'<p class="mut">作戦は買い物中に選び、バトル開始時に全員に公開されます。</p>';
  const body={items,recipes,strats}[T];
@@ -718,19 +776,22 @@ function askQuit(){const m=$('#modal');m.innerHTML=`<div class="dlg panel" role=
 function topBar(){return`<header class="top"><div class="rnd px">ラウンド ${S.round}</div><div class="tmr${secs()<=10?' warn':''}">${S.locked?'集計中':`残り <span id="tm">${secs()}</span> 秒`}</div><div class="gold px">${S.gold}G</div><div class="pills">${pillsHTML(S.players)}</div>${quitBtn()}</header>`}
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
 function cardHTML(k,i){const d=ITEMS[k];return`<div class="cw"><button data-sx="${d.sx||''}" class="card r${rar(d)}${d.sx&&d.sx===S.strat?' sxm':''}${S.hold[i]?' held':''}${S.gold<d.c?' poor':''}${S.sel==='shop:'+i?' on':''}" data-act="buy" data-i="${i}"${S.locked?' disabled':''}><span class="shape" style="--w:${d.w};--h:${d.h}"><span class="it k-${d.k}">${artHTML({key:k})}</span></span><span class="cn">${d.n}</span><span class="price">${d.c}G</span><span class="rk r${rar(d)}">${TIER[rar(d)]}</span>${d.sx?`<span class="sxb">${STRATS[d.sx].n}向き</span>`:''}${S.hold[i]?'<span class="hold">取り置き</span>':''}</button><button class="holdbtn${S.hold[i]?' on':''}" data-act="hold" data-i="${i}" aria-pressed="${!!S.hold[i]}" aria-label="${S.hold[i]?'取り置きを解除':'取り置き'}" title="${S.hold[i]?'取り置きを解除':'取り置き（入れ替えや次のラウンドでも残す）'}"${S.locked?' disabled':''}>${PIN}</button></div>`}
+// 説明文：武器には消費スタミナを自動で付ける
+const itemTxt=d=>d.k==='wpn'?`${d.txt}（消費スタミナ${d.st}）`:d.txt;
 const sxHTML=(d,on)=>d.sx?`<p class="sx${on?' on':''}">【${STRATS[d.sx].n}時】${d.sxt}${on?'（発動中）':''}</p>`:'';
-function descHTML(k,extra){const d=ITEMS[k];return`<h3>${d.n} <span class="rk r${rar(d)}">${TIER[rar(d)]}</span> <small>${d.w}×${d.h}マス</small></h3><p>${d.txt}</p>${sxHTML(d,S.screen==='shop'&&S.strat===d.sx)}${d.syn?`<p class="syn">${d.syn}</p>`:''}${extra?`<p class="bonus">${extra}</p>`:''}`}
+function descHTML(k,extra){const d=ITEMS[k];return`<h3>${d.n} <span class="rk r${rar(d)}">${TIER[rar(d)]}</span> <small>${d.w}×${d.h}マス</small></h3><p>${itemTxt(d)}</p>${sxHTML(d,S.screen==='shop'&&S.strat===d.sx)}${d.syn?`<p class="syn">${d.syn}</p>`:''}${extra?`<p class="bonus">${extra}</p>`:''}`}
 function stratHTML(){const bg=big(),chips=Object.entries(STRATS).filter(([k,v])=>bg||!v.big).map(([k,v])=>`<button class="chip${S.strat===k?' on':''}" data-act="strat" data-k="${k}"${S.locked?' disabled':''}>${v.n}</button>`).join('');
  const n=S.strat==='none'?0:Object.keys(ITEMS).filter(k=>ITEMS[k].sx===S.strat).length;
  return`<div class="strat"><div class="hd"><b>作戦</b><small>バトル開始時に全員に公開</small></div><div class="chips">${chips}</div><p class="mut">${STRATS[S.strat].txt}${bg?'':'（挑発・潜伏は3人以上のときだけ）'}${n?`<br><span class="sxnote">相性のいいアイテムがオレンジに光ります</span>`:''}</p></div>`}
 function infoHTML(){
  if(S.locked)return`<p class="px big">集計中…</p><p class="mut">まもなくバトルが始まります</p>`;
  let h='';
- if(typeof S.sel==='string'&&S.sel.startsWith('shop:')){const i=+S.sel.slice(5),k=S.shop[i];if(k){const d=ITEMS[k];h=`${descHTML(k)}<div class="row"><button data-act="buynow" data-i="${i}"${S.gold<d.c?' disabled':''}>${d.c}Gで買う</button><button class="ghost${S.hold[i]?' on':''}" data-act="hold" data-i="${i}">${S.hold[i]?'取り置き解除':'取り置き'}</button></div>`}}
- else{const f=findItem(S.sel);if(f){const d=ITEMS[f.it.key];h=`${descHTML(f.it.key,f.where==='bag'?synInfo(f.it):'倉庫にある間は戦闘に使われません')}<div class="row">${isSq(f.it.key)?'':'<button class="ghost sm" data-act="rot">回転</button>'}${f.where==='bag'?'<button class="ghost sm" data-act="stash">倉庫へ</button>':''}<button class="ghost sm" data-act="sell">売る +${Math.floor(d.c/2)}G</button>${inRecipe(f.it.key)?`<button class="ghost sm${f.it.lock?' on':''}" data-act="lock">${f.it.lock?'合成ロック解除':'合成ロック'}</button>`:''}</div>`}}
+ if(typeof S.sel==='string'&&S.sel.startsWith('shop:')){const i=+S.sel.slice(5),k=S.shop[i];if(k){const d=ITEMS[k];h=`${descHTML(k)}${soloRate(k)}<div class="row"><button data-act="buynow" data-i="${i}"${S.gold<d.c?' disabled':''}>${d.c}Gで買う</button><button class="ghost${S.hold[i]?' on':''}" data-act="hold" data-i="${i}">${S.hold[i]?'取り置き解除':'取り置き'}</button></div>`}}
+ else{const f=findItem(S.sel);if(f){const d=ITEMS[f.it.key];h=`${descHTML(f.it.key,f.where==='bag'?synInfo(f.it):'倉庫にある間は戦闘に使われません')}${f.where==='bag'?rateHTML(S.bag,S.strat,f.it):soloRate(f.it.key)}<div class="row">${isSq(f.it.key)?'':'<button class="ghost sm" data-act="rot">回転</button>'}${f.where==='bag'?'<button class="ghost sm" data-act="stash">倉庫へ</button>':''}<button class="ghost sm" data-act="sell">売る +${Math.floor(d.c/2)}G</button>${inRecipe(f.it.key)?`<button class="ghost sm${f.it.lock?' on':''}" data-act="lock">${f.it.lock?'合成ロック解除':'合成ロック'}</button>`:''}</div>`}}
  if(!h)h=`<p class="mut">カードをタップすると説明、もう一度タップで購入。カード右上の鍵ボタン（PCは右クリック）で取り置きすると、入れ替えや次のラウンドでも残ります。アイテムはドラッグで移動、タップで選んで回転・売却。選んだあとバッグの空きマスをタップしても置けます。</p>`;
  const hp=baseHp(S.round)+S.bag.reduce((s,o)=>s+(ITEMS[o.key].hp||0),0),wn=S.bag.filter(o=>ITEMS[o.key].k==='wpn').length;
- return h+`<div class="sum">このラウンドのHP <b>${hp}</b>・武器 <b>${wn}</b>個・次の収入 <b>${income(S.bag)}G</b>${S.players.length>2?`・ヘイト <b>${hateOf(S.bag)}</b>`:''}</div><button class="readybtn${S.ready?' on':''}" data-act="ready">${S.ready?'準備完了！（タップで取り消し）':'準備完了'}</button>`}
+ const BR=bagRates(S.bag,S.strat);
+ return h+`<div class="sum">このラウンドのHP <b>${hp}</b>・武器 <b>${wn}</b>個・次の収入 <b>${income(S.bag)}G</b>${S.players.length>2?`・ヘイト <b>${hateOf(S.bag)}</b>`:''}<br>バッグ全体：DPS <b>${f1(BR.dps)}</b>${BR.f<1?`（スタミナ不足で実質 <b>${f1(BR.eff)}</b>）`:''}${BR.bps?`・毎秒ブロック <b>${f1(BR.bps)}</b>`:''}${BR.hps?`・毎秒回復 <b>${f1(BR.hps)}</b>`:''}${BR.pps?`・毎秒の毒付与 <b>${f1(BR.pps)}</b>`:''}<br><small>スタミナ：消費 ${f1(BR.stUse)}/秒・回復 ${f1(BR.stRegen)}/秒</small></div><button class="readybtn${S.ready?' on':''}" data-act="ready">${S.ready?'準備完了！（タップで取り消し）':'準備完了'}</button>`}
 function vShop(){const me=S.players.find(p=>p.id===S.me);
  if(me&&me.lives<=0)return`<div class="wrap">${topBar()}<div class="panel"><h2>脱落しました</h2><p>残りのプレイヤーの買い物が終わると、バトルを観戦できます。</p></div></div>`;
  return`<div class="wrap">${topBar()}<div class="game">
@@ -745,27 +806,76 @@ const TRIG=new Set(['hit','miss','evade','block','heal','poison','regen','cure']
 function trigTimes(m){const T=m.ids.map(()=>({}));
  m.bags.forEach((bag,i)=>bag.forEach(it=>{const d=ITEMS[it.key];if(d&&(d.cd||d.every))T[i][it.uid]=[]}));
  for(const e of m.ev)if(TRIG.has(e.e)&&e.uid&&T[e.side]&&T[e.side][e.uid])T[e.side][e.uid].push(e.t);return T}
-function addGauges(){B.gauges=[];B.m.ids.forEach((id,i)=>{for(const u in B.trig[i]){const el=document.querySelector(`#f${i} [data-uid="${u}"]`);if(!el)continue;
+// 武器の実際の性能：戦闘計算と同じ式（シナジー・挑発の太鼓・呪いの仮面・作戦の補正込み）
+// dyn = {rage: 呪いの仮面の上乗せ, lost: 失ったHP}（バトル中の今の値）
+function wpnStats(bag,strat,it,dyn={}){const d=ITEMS[it.key];if(!d||d.k!=='wpn')return null;const{M}=mods(bag),m=M[it.uid];
+ const sm=Object.assign({dmg:1,all:1,cd:1,crit:0},SMOD[strat]||{}),allDmg=bag.reduce((s,o)=>s+(ITEMS[o.key].allDmg||0),0),mul=(1+m.amp)*sm.dmg*sm.all;
+ const rage=dyn.rage||0,bers=it.key==='berserk'?Math.floor((dyn.lost||0)/15):0,add=m.dmg+allDmg+(it.grow||0)+rage+bers,ex=sm.exec||1;
+ return{base:d.d,syn:m.dmg+allDmg,grow:it.grow||0,rage,bers,mul,exec:sm.exec||0,elo:Math.round((d.d[0]+add)*mul*ex),ehi:Math.round((d.d[1]+add)*mul*ex),
+  lo:Math.round((d.d[0]+add)*mul),hi:Math.round((d.d[1]+add)*mul),cd:Math.max(.4,d.cd*(1-Math.min(m.spd,.6))*sm.cd),
+  crit:Math.min(BAL.critCap,(d.crit||0)+m.crit+sm.crit+(it.key==='berserk'&&strat==='rush'?.1:0)),acc:d.acc,st:d.st,pierce:!!d.pierce,poi:(d.onHitPoison||0)+m.poi}}
+function dynFor(i,now,snap){const bag=B.m.bags[i],rn=bag.reduce((s,o)=>s+(ITEMS[o.key].hurtRage||0),0);let rage=0;
+ if(rn){if(!B.hitT)B.hitT=B.m.ids.map((_,k)=>B.m.ev.filter(e=>e.e==='hit'&&e.tg===k).map(e=>e.t));let n=0;for(const t of B.hitT[i]){if(t>now)break;n++}rage=Math.min(HURT.rageCap,n*rn)}
+ const sn=snap&&snap[i];return{rage,lost:sn?Math.max(0,sn[1]-sn[0]):0}}
+function addDmgBadges(){B.badges=[];B.m.bags.forEach((bag,i)=>bag.forEach(it=>{if(!wpnStats(bag,null,it))return;const el=document.querySelector(`#f${i} [data-uid="${it.uid}"]`);
+  if(!el||el.querySelector('.dmgb'))return;const b=document.createElement('span');b.className='dmgb';el.appendChild(b);B.badges.push({b,i,it})}));drawDmg(B.lastSnap)}
+// 武器の数字と、開いている詳細を今の値で描き直す
+function drawDmg(snap){if(!B||!B.badges)return;const now=bNow();
+ for(const{b,i,it}of B.badges){const w=wpnStats(B.m.bags[i],(B.m.strats||[])[i],it,dynFor(i,now,snap)),t=w.lo===w.hi?String(w.lo):w.lo+'-'+w.hi;
+  if(b.textContent!==t){b.textContent=t;b.classList.toggle('up',w.rage+w.bers>0)}}
+ if(B.biSel)drawWst()}
+function addGauges(){addDmgBadges();B.gauges=[];B.m.ids.forEach((id,i)=>{for(const u in B.trig[i]){const el=document.querySelector(`#f${i} [data-uid="${u}"]`);if(!el)continue;
   const g=document.createElement('i');g.className='cdg';el.appendChild(g);B.gauges.push({g,times:B.trig[i][u]})}})}
-function updateGauges(now){if(B.wins)B.m.ids.forEach((id,i)=>{const p=$('#f'+i);if(!p)return;for(const c of['stun','cloaked','hasted'])p.classList.toggle(c,B.wins.some(w=>w.i===i&&w.c===c&&now>=w.a&&now<w.b))});if(!B.gauges)return;for(const{g,times}of B.gauges){let k=0;while(k<times.length&&times[k]<=now)k++;
+function updateGauges(now){drawSpent(now);if(B.lastSnap&&B.m.ids.length>2&&(!B.aimT||performance.now()-B.aimT>250)){B.aimT=performance.now();drawAim(B.lastSnap)}if(B.wins)B.m.ids.forEach((id,i)=>{const p=$('#f'+i);if(!p)return;for(const c of['stun','cloaked','hasted'])p.classList.toggle(c,B.wins.some(w=>w.i===i&&w.c===c&&now>=w.a&&now<w.b))});if(!B.gauges)return;for(const{g,times}of B.gauges){let k=0;while(k<times.length&&times[k]<=now)k++;
  const prev=k?times[k-1]:0,next=times[k],p=next===undefined?0:Math.max(0,Math.min(1,(now-prev)/(next-prev||1)));g.style.width=(p*100)+'%'}}
+// 使い切り・時間切れになる時刻：霊薬（回復した時）、トラバサミ（回数を使い切った時）、隠れ蓑・鬨の角笛（効果時間の終わり）
+function spentTimes(m){const out=[];m.bags.forEach((bag,i)=>{const st=(m.strats||[])[i];
+  for(const it of bag.filter(o=>o.key==='elixir')){const e=m.ev.find(x=>x.e==='heal'&&x.side===i&&x.uid===it.uid);if(e)out.push({i,uid:it.uid,t:e.t})}
+  const traps=bag.filter(o=>o.key==='trap'),per=st==='hunt'?2:1,stuns=m.ev.filter(x=>x.e==='stun'&&x.side===i);
+  traps.forEach((it,k)=>{const e=stuns[(k+1)*per-1];if(e)out.push({i,uid:it.uid,t:e.t})});
+  const cl=m.ev.find(x=>x.e==='cloak'&&x.side===i),hs=m.ev.find(x=>x.e==='haste'&&x.side===i);
+  if(cl)bag.filter(o=>o.key==='cloak').forEach(it=>out.push({i,uid:it.uid,t:cl.v}));
+  if(hs)bag.filter(o=>o.key==='horn').forEach(it=>out.push({i,uid:it.uid,t:hs.v}))});return out}
+function drawSpent(now){if(!B||!B.spent)return;for(const x of B.spent){const el=document.querySelector(`#f${x.i} [data-uid="${x.uid}"]`);if(el)el.classList.toggle('spent',now>=x.t)}}
 function statusWins(m){const w=[];for(const e of m.ev){if(e.e==='stun')w.push({i:e.tg,c:'stun',a:e.t,b:e.t+3000});else if(e.e==='cloak')w.push({i:e.side,c:'cloaked',a:0,b:e.v});else if(e.e==='haste')w.push({i:e.side,c:'hasted',a:0,b:e.v})}return w}
-function startBattle(msg){const m=msg.match;{const mi=m.ids.indexOf(S.me);if(mi>=0){S.bonus=(m.strats&&m.strats[mi]==='hide'&&m.ids.length>2&&m.place[mi]===1?3:0)+m.ev.filter(e=>e.e==='steal'&&e.side===mi).length}}B={round:msg.round,m,trig:trigTimes(m),wins:statusWins(m),speed:msg.speed||SPEED_DEF,pre:S.players,start:performance.now(),off:0,shown:-1,done:false,maxDur:m.dur};
+function growMine(m){const mi=m.ids.indexOf(S.me);if(mi<0)return;const kills=m.ev.filter(e=>e.e==='kill'&&e.side===mi).length,ups=[];
+ for(const it of S.bag){const d=ITEMS[it.key];if(!d.grow)continue;const before=growOf(it.key,it.xp,it.kills);
+  it.xp=(it.xp||0)+m.ev.filter(e=>e.e==='hit'&&e.side===mi&&e.uid===it.uid).length;it.kills=(it.kills||0)+kills;it.grow=growOf(it.key,it.xp,it.kills);
+  if(it.grow>before)ups.push(`${d.n} +${it.grow}`)}
+ S.growMsg=ups}
+function startBattle(msg){const m=msg.match;growMine(m);{const mi=m.ids.indexOf(S.me);if(mi>=0){S.bonus=(m.strats&&m.strats[mi]==='hide'&&m.ids.length>2&&m.place[mi]===1?3:0)+m.ev.filter(e=>e.e==='steal'&&e.side===mi).length}}B={round:msg.round,m,trig:trigTimes(m),wins:statusWins(m),spent:spentTimes(m),speed:msg.speed||SPEED_DEF,pre:S.players,start:performance.now(),off:0,shown:-1,done:false,maxDur:m.dur};
  S.players=msg.players;S.screen='battle';render();sfx('start');if(!looping){looping=true;requestAnimationFrame(loop)}}
 const bNow=()=>(performance.now()-B.start)*B.speed+B.off;
 const PCOL=['#ff6b5e','#4fb3ff','#7ddc6a','#ffc94a'];
 function fighterHTML(i,pid,bag){return`<div class="fighter" id="f${i}" style="--pc:${PCOL[i]}"><div class="fname"><i class="pdot"></i>${esc(nm(pid))}${pid===S.me?' <small>（あなた）</small>':''}<span class="plc"></span></div>
 <div class="hpnum"><span class="vh">0</span> <small>/ <span class="vm">0</span></small></div><div class="bar"><i class="hpb"></i></div>
 <div class="stats"><span class="tag blk">ブロック <b class="vb">0</b></span><span class="tag poi">毒 <b class="vp">0</b></span><span class="tag reg">再生 <b class="vr">0</b></span>${B.m.ids.length>2?`<span class="tag hate">ヘイト <b>${Math.max(.5,hateOf(bag)+((SMOD[(B.m.strats||[])[i]]||{}).hate||0))}</b></span>`:''}${B.m.strats&&B.m.strats[i]!=='none'?`<span class="tag strt">作戦：${STRATS[B.m.strats[i]].n}</span>`:''}</div>
-<div class="bar sta" title="スタミナ"><i class="stb"></i></div><div class="mini"><div class="bag">${bag.map(it=>tileHTML(it,true)).join('')}${linksSVG(bag)}</div></div></div>`}
+<div class="starow"><span class="stl">スタミナ <b class="vs">5</b> / 5</span><div class="bar sta" title="スタミナ"><i class="stb"></i></div></div>${B.m.ids.length>2?'<div class="aim"><span class="al">狙う先</span><span class="ao"></span></div><div class="aim"><span class="al">狙われ</span><span class="ai"></span></div>':''}<div class="mini"><div class="bag">${bag.map(it=>tileHTML(it,true)).join('')}${linksSVG(bag)}</div></div></div>`}
 function vBattle(){const m=B.m,n=m.ids.length;return`<div class="wrap"><header class="top"><div class="rnd px">ラウンド ${B.round} バトル${n>2?'ロイヤル':''}</div><div class="pills">${pillsHTML(B.done?S.players:B.pre)}</div>${quitBtn()}</header>
 <div class="arena" style="--n:${n}">${m.ids.map((id,i)=>fighterHTML(i,id,m.bags[i])).join('')}<svg class="arrows" id="arw" aria-hidden="true"><defs>${PCOL.map((c,i)=>`<marker id="mk${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs></svg><div class="banner px" id="ban"></div></div>
 <div id="bi" class="panel bi" hidden></div>
 <details class="panel blog" open><summary>戦闘ログ</summary><ol id="log"></ol></details>
-<p class="mut hint">バッグのアイテムをタップすると詳細が見られます</p><div class="ctl"><button class="ghost sm" data-act="skip">結果までスキップ</button></div><div id="res" class="panel" hidden></div></div>`}
-function applySnap(s){s.forEach(([hp,mx,bk,po,rg,st],i)=>{const p=$('#f'+i);if(!p)return;
+<p class="mut hint">バッグのアイテムをタップすると詳細が見られます${B.m.ids.length>2?'。「狙う先」はその人の攻撃が誰に向かう確率、「狙われ」は各プレイヤーがその人を狙う確率です（ヘイトの比で決まります）':''}</p><div class="ctl"><button class="ghost sm" data-act="skip">結果までスキップ</button></div><div id="res" class="panel" hidden></div></div>`}
+// 攻撃先の確率：戦闘計算と同じルール（ヘイト比例・隠れ蓑の間は除外・狩人はHP最小）
+function aimOdds(s,now){const m=B.m,n=m.ids.length,st=m.strats||[];
+ const hate=m.bags.map((bag,i)=>Math.max(.5,hateOf(bag)+((SMOD[st[i]]||{}).hate||0)));
+ const cloaked=i=>(B.wins||[]).some(w=>w.i===i&&w.c==='cloaked'&&now>=w.a&&now<w.b);
+ return m.ids.map((_,i)=>{const P=new Array(n).fill(0);if(s[i][0]<=0)return P;
+  let c=[];for(let j=0;j<n;j++)if(j!==i&&s[j][0]>0)c.push(j);if(!c.length)return P;
+  const vis=c.filter(j=>!cloaked(j));if(vis.length)c=vis;
+  if(st[i]==='hunt'){let b=c[0];for(const j of c)if(s[j][0]<s[b][0])b=j;P[b]=1;return P}
+  const tot=c.reduce((a,j)=>a+hate[j],0);for(const j of c)P[j]=hate[j]/tot;return P})}
+function drawAim(s){if(!B||B.m.ids.length<3)return;const now=bNow(),P=aimOdds(s,now),m=B.m;
+ const who=j=>`<b style="color:${PCOL[j]}">${esc(nm(m.ids[j]))}</b>`,pc=v=>Math.round(v*100)+'%';
+ m.ids.forEach((_,i)=>{const p=$('#f'+i);if(!p)return;const o=p.querySelector('.ao'),n=p.querySelector('.ai');if(!o||!n)return;
+  if(s[i][0]<=0){o.textContent='―';n.textContent='―';return}
+  const outs=P[i].map((v,j)=>[j,v]).filter(([,v])=>v>0);
+  o.innerHTML=outs.length?outs.map(([j,v])=>`<span class="ae">${who(j)} ${pc(v)}</span>`).join('')+((m.strats||[])[i]==='hunt'?' <small>（狩人）</small>':''):'―';
+  const ins=P.map((row,j)=>[j,row[i]]).filter(([,v])=>v>0);
+  n.innerHTML=ins.length?ins.map(([j,v])=>`<span class="ae">${who(j)} ${pc(v)}</span>`).join(''):'<small>だれからも狙われない</small>'})}
+function applySnap(s){B.lastSnap=s;drawAim(s);drawDmg(s);s.forEach(([hp,mx,bk,po,rg,st],i)=>{const p=$('#f'+i);if(!p)return;
  p.querySelector('.vh').textContent=hp;p.querySelector('.vm').textContent=mx;p.querySelector('.hpb').style.width=(hp/mx*100)+'%';
- p.querySelector('.vb').textContent=bk;p.querySelector('.vp').textContent=po;p.querySelector('.vr').textContent=rg;p.querySelector('.stb').style.width=(st/5*100)+'%'})}
+ p.querySelector('.vb').textContent=bk;p.querySelector('.vp').textContent=po;p.querySelector('.vr').textContent=rg;p.querySelector('.stb').style.width=(st/5*100)+'%';p.querySelector('.vs').textContent=st.toFixed(1)})}
 function fl(side,text,cls){const p=$('#f'+side);if(!p)return;const s=document.createElement('span');s.className='float '+cls;s.textContent=text;s.style.left=(12+Math.random()*55)+'%';s.style.top=(22+Math.random()*25)+'%';p.appendChild(s);setTimeout(()=>s.remove(),900)}
 function flash(side,u){const el=document.querySelector(`#f${side} [data-uid="${u}"]`);if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
 function shake(side){const p=$('#f'+side);if(!p)return;p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')}
@@ -782,7 +892,17 @@ function aim(side,tg){const p=$('#f'+tg);if(!p)return;p.style.setProperty('--fro
 function showItem(i,u){const bag=B.m.bags[i],it=bag&&bag.find(o=>o.uid===u),box=$('#bi');if(!it||!box)return;
  const{M}=mods(bag),got=modText(M[it.uid]),cp=craftPairs(bag).find(([a,b])=>a===it||b===it);
  document.querySelectorAll('.mini .it.sel').forEach(x=>x.classList.remove('sel'));const el=document.querySelector(`#f${i} [data-uid="${u}"]`);if(el)el.classList.add('sel');
- box.innerHTML=`<div class="hd"><small>${esc(nm(B.m.ids[i]))} のバッグ</small><button class="ghost sm" data-act="biclose">閉じる</button></div>${descHTML(it.key,got?'受けている効果：'+got:'')}`;box.hidden=false}
+ B.biSel=ITEMS[it.key].k==='wpn'?{i,u}:null;
+ box.innerHTML=`<div class="hd"><small>${esc(nm(B.m.ids[i]))} のバッグ</small><button class="ghost sm" data-act="biclose">閉じる</button></div>${descHTML(it.key,got?'受けている効果：'+got:'')}${ITEMS[it.key].k==='wpn'?'':rateHTML(bag,(B.m.strats||[])[i],it)}<div id="wst"></div>`;box.hidden=false;if(B.biSel)drawWst()}
+function drawWst(){const box=$('#wst');if(!box||!B.biSel)return;const{i,u}=B.biSel,bag=B.m.bags[i],it=bag.find(o=>o.uid===u);if(!it)return;
+ const w=wpnStats(bag,(B.m.strats||[])[i],it,dynFor(i,bNow(),B.lastSnap)),pc=v=>Math.round(v*100)+'%',sg=v=>(v>=0?'+':'')+v;
+ const parts=[`基本 ${w.base[0]}〜${w.base[1]}`];if(w.syn)parts.push(`シナジー ${sg(w.syn)}`);if(w.grow)parts.push(`成長 ${sg(w.grow)}`);if(w.rage)parts.push(`怒り（呪いの仮面）${sg(w.rage)}`);if(w.bers)parts.push(`失ったHP ${sg(w.bers)}`);
+ const mul=Math.round(w.mul*100)/100;
+ box.innerHTML=`<div class="wst"><div><small>今のダメージ</small><b>${w.lo}〜${w.hi}</b></div><div><small>攻撃間隔</small><b>${w.cd.toFixed(1)}秒</b></div><div><small>会心率</small><b>${pc(w.crit)}</b></div><div><small>命中率</small><b>${w.pierce?'必中':pc(w.acc)}</b></div><div><small>DPS</small><b>${f1((w.lo+w.hi)/2*(w.pierce?1:w.acc)*(1+w.crit)/w.cd)}</b></div><div><small>スタミナ</small><b>${w.st}</b></div>${w.poi?`<div><small>命中時の毒</small><b>+${w.poi}</b></div>`:''}</div>
+ <p class="brk">内訳：${parts.join('　')}${mul!==1?`　×${mul}（${(B.m.strats||[])[i]&&(B.m.strats||[])[i]!=='none'?'作戦・':''}効果の倍率）`:''}</p>
+ ${w.exec?`<p class="brk">狩人：HPが半分以下の相手には <b>${w.elo}〜${w.ehi}</b>（×${w.exec}）</p>`:''}
+ ${it.key==='berserk'?`<p class="mut">失ったHP15ごとに+1（今は失ったHP ${dynFor(i,bNow(),B.lastSnap).lost}）。</p>`:''}${bag.some(o=>o.key==='mask')?`<p class="mut">呪いの仮面：攻撃を受けるたびに全武器+1（最大+${HURT.rageCap}）。</p>`:''}
+ <p class="mut">バトルの進行に合わせて変わります。会心はダメージ2倍、相手のブロックで減ります${w.pierce?'（この武器はブロック無視）':''}。</p>`}
 function fmtLog(e){const m=B.m,who=i=>`<b style="color:${PCOL[i]}">${esc(nm(m.ids[i]))}</b>`,itm=(i,u)=>{const o=(m.bags[i]||[]).find(x=>x.uid===u);return o?'の'+ITEMS[o.key].n:''};
  switch(e.e){
   case 'hit':return`${who(e.side)}${itm(e.side,e.uid)} → ${who(e.tg)} ${e.crit?'<em>会心！</em>':''}${e.v}ダメージ${e.b?`（防御${e.b}）`:''}`;
@@ -797,7 +917,8 @@ function fmtLog(e){const m=B.m,who=i=>`<b style="color:${PCOL[i]}">${esc(nm(m.id
   case 'cloak':return`${who(e.side)}は隠れ蓑で${e.v/1000}秒間狙われない`;
   case 'haste':return`${who(e.side)}の鬨の角笛：${e.v/1000}秒間 攻撃が速くなる`;
   case 'thorns':return`${who(e.side)}のトゲ → ${who(e.tg)} ${e.v}ダメージ`;
-  case 'ptick':return`${who(e.side)}が毒で${e.v}ダメージ`;
+  case 'ptick':return`${who(e.side)}が毒で${e.v}ダメージ${e.b?`（ブロックで${e.b}防いだ）`:''}`;
+  case 'kill':return`${who(e.side)}${itm(e.side,e.uid)}で ${who(e.tg)} にとどめ`;
   case 'dead':return`<strong>${e.ids.map(who).join('・')} が脱落（${e.place}位）</strong>`;
   case 'fatigue':return e.v===1?'<strong>サドンデス：全員に疲労ダメージ</strong>':null;
   case 'end':return'<strong>決着</strong>';
@@ -821,7 +942,7 @@ function fx(e){addLog(e);switch(e.e){
  case 'haste':fl(e.side,'鬨の声！','crit');break;
  case 'cure':sfx('heal');flash(e.side,e.uid);fl(e.side,'解毒-'+e.v,'heal');break;
  case 'regen':flash(e.side,e.uid);fl(e.side,'再生+'+e.v,'heal');break;
- case 'ptick':fl(e.side,'-'+e.v,'poi');break;
+ case 'ptick':if(e.b)fl(e.side,'防'+e.b,'blk');fl(e.side,'-'+e.v,'poi');break;
  case 'rtick':fl(e.side,'+'+e.v,'heal');break;
  case 'thorns':sfx('thorns');arrow(e.side,e.tg,null,'thorn');fl(e.tg,'トゲ -'+e.v,'dmg');break;
  case 'fatigue':e.s.forEach((x,i)=>{if(x[0]>0)fl(i,'-'+e.v,'mis')});if(e.v===1)banner('サドンデス');break;
@@ -872,7 +993,7 @@ function act(a,b){switch(a){
  case 'stash':stash();break;
  case 'lockit':{const f=findItem(b.dataset.u);if(f&&!S.locked){f.it.lock=!f.it.lock;sfx('place');toast(f.it.lock?ITEMS[f.it.key].n+'を合成ロックしました':'合成ロックを解除しました');render()}break}
  case 'lock':{const f=findItem(S.sel);if(f&&!S.locked){f.it.lock=!f.it.lock;render()}break}
- case 'biclose':{const el=$('#bi');if(el)el.hidden=true;document.querySelectorAll('.mini .it.sel').forEach(x=>x.classList.remove('sel'));break}
+ case 'biclose':{if(B)B.biSel=null;const el=$('#bi');if(el)el.hidden=true;document.querySelectorAll('.mini .it.sel').forEach(x=>x.classList.remove('sel'));break}
  case 'ready':if(S.locked)break;S.ready=!S.ready;if(S.ready)sfx('ready');send({t:'ready',v:S.ready});render();break;
  case 'skip':if(B){B.off=B.maxDur+10;B.done=true;syncView()}break;
  case 'again':H.players=H.players.filter(p=>p.online!==false);if(H.players.length>=2)hStart();break;
@@ -943,6 +1064,7 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||(e.key!==
 setInterval(()=>{if(S.screen!=='shop'||S.locked)return;const el=$('#tm');if(!el)return;const s=secs();if(s<=5&&s>0&&s!==S.lastTick){S.lastTick=s;sfx('tick')}el.textContent=s;el.parentElement.classList.toggle('warn',s<=10)},250);
 $('#modal').addEventListener('click',e=>{const dx=e.target.closest('[data-dex]');if(dx)return openDex(dx.dataset.dex);const q=e.target.closest('[data-q]');if(!q&&e.target.id!=='modal')return;$('#modal').hidden=true;if(q&&q.dataset.q==='yes')leave()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)$('#modal').hidden=true});
+$('#verTag').textContent=VERSION;
 const sndBtn=$('#snd'),sndDraw=()=>{sndBtn.textContent=SFX.on?'効果音 ON':'効果音 OFF';sndBtn.classList.toggle('off',!SFX.on)};sndDraw();
 sndBtn.addEventListener('click',()=>{SFX.on=!SFX.on;try{localStorage.setItem('ba-sfx',SFX.on?'1':'0')}catch(e){}sndDraw();sfx('ready')});
 document.addEventListener('pointerdown',()=>{if(SFX.on)actx()});
