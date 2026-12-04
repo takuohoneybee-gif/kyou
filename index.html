@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>バッグ・アリーナ v61</title>
+<title>バッグ・アリーナ v63</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -59,9 +59,9 @@ input,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;bord
 .pill b{color:var(--red)}
 .pill.me{outline:2px solid var(--acc)}
 .pill.out{opacity:.45;text-decoration:line-through}
-.game{display:grid;gap:14px;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"bag shop" "store info";align-items:start}
-.a-shop{grid-area:shop}.a-bag{grid-area:bag;padding:12px}.a-store{grid-area:store}.a-info{grid-area:info}
-@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr);grid-template-areas:"shop" "bag" "store" "info"}.a-bag{justify-self:center}}
+.game{display:grid;gap:14px;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"bag shop" "bag info";align-items:start}
+.a-shop{grid-area:shop}.a-bag{grid-area:bag;padding:12px}.a-store{margin-top:18px}.a-info{grid-area:info}
+@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr);grid-template-areas:"shop" "bag" "info"}.a-bag{justify-self:center}}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .hd h2,.hd h3{margin:0}
 .shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -123,7 +123,8 @@ input,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;bord
 #pv.ok{display:block;background:#62c98355;outline:2px solid var(--grn)}
 #pv.sw{display:block;background:#f0b93a55;outline:2px solid var(--acc)}
 #pv.ng{display:block;background:#ef5d5255;outline:2px solid var(--red)}
-.store{display:flex;flex-wrap:wrap;gap:8px;min-height:calc(var(--c) + 24px);padding:10px;border:2px dashed #ffffff30;border-radius:14px;background:#0003}
+.store{--c:min(40px,calc((100vw - 48px)/8));display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;min-height:calc(var(--c) + 24px);max-height:min(230px,32vh);overflow-y:auto;overscroll-behavior:contain;padding:10px;border:2px dashed #ffffff30;border-radius:14px;background:#0003}
+.a-store{max-width:calc(min(56px,calc((100vw - 48px)/6))*6 + 24px)}@media(max-width:760px){.a-store{justify-self:center;width:100%}}
 .store .it{position:relative}
 .k-cloak{background:linear-gradient(#3a4656,#263040)}.k-taunt{background:linear-gradient(#6e3a22,#4e2716)}.k-gem{background:linear-gradient(#2f6460,#1f4643)}.k-flag{background:linear-gradient(#6e302a,#4c1f1b)}
 .links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
@@ -186,6 +187,7 @@ button.on{outline:2px solid var(--acc)}
 .shp{position:absolute;left:2px;top:2px;z-index:4;font-size:10px;font-weight:800;line-height:1;padding:2px 3px;border-radius:4px;background:#d9e6ee;color:#1b2a33;pointer-events:none}
 .price s{color:var(--mut);font-size:12px}
 .strat .hd{flex-wrap:wrap;gap:2px 8px}
+.s8{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;background:#6bd18a;color:#0f2b18;vertical-align:1px}.s8.s8t{margin-left:0;font-size:12px;padding:4px 8px}button.sell8{outline:2px solid #6bd18a}
 .clerkph{max-width:640px;margin:0 auto;display:grid;gap:10px}.clerkph h2{font-size:22px}.ckgrid.big .ckimg{max-width:120px}.ckgrid.big .ckcard{font-size:13px}
 .ckpick{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:12px;background:#0003}.ckpick h3{margin:0 0 4px}.ckpick p{margin:0}
 .ttl{font-size:11px;font-weight:700;color:#d9c2ff;background:#3b1d5a;border-radius:999px;padding:1px 7px;vertical-align:1px;white-space:nowrap}.myic{font-size:18px}
@@ -286,7 +288,7 @@ window.BGM_DATA={home:"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAA
 <script>
 {
 // バージョン：更新するたびにここを上げる。ホストと参加者で違うと入室できない
-const VERSION='v61',VERSION_DATE='2026-12-02';
+const VERSION='v63',VERSION_DATE='2026-12-02';
 // 倉庫は上限なし（念のため大きな値にしている）
 const GW=6,GH=4,MAXR=15,STORE=999;
 // バトルの再生速度（シミュレーション時間に対する倍率）
@@ -805,6 +807,8 @@ const bgmSync=()=>{const scr=S.screen;BGM.tempo(116);
 
 // 更新情報（タイトル画面の「更新情報」ボタン）。新しい版を上に足していく
 const PATCH=[
+ {v:'v63',d:'2026-12-05',sec:[['🎒 バッグ整理',['倉庫のアイテムが多いとき、倉庫が縦に伸びてバッグから離れてしまう問題を修正。倉庫は一定の高さでスクロールするようにし、アイコンも少し小さくしました']]]},
+ {v:'v62',d:'2026-12-05',sec:[['🛒 店員',['ガラクタ屋ガララの効果が出ているとき、売るボタンと所持金の横に「8割」マークが出るように']]]},
  {v:'v61',d:'2026-12-04',sec:[['🎒 バッグ整理',['倉庫の上限（8個）をなくしました','倉庫に「バッグを全部出す」「倉庫から詰める」ボタンを追加。配置を組み直したいときに便利です']]]},
  {v:'v60',d:'2026-12-03',sec:[['🛒 店員フェーズ',['ゲームの最初に、ショップより先に店員を選ぶ時間（30秒）を追加。全員が決定すると、すぐにショップが始まります','時間内に決めなかった人は、ランダムで店員が決まります']]]},
  {v:'v59',d:'2026-12-02',sec:[
@@ -1223,7 +1227,7 @@ function openOdds(){const m=$('#modal');m.innerHTML=`<div class="dlg panel dex" 
 function askQuit(){const m=$('#modal');m.innerHTML=`<div class="dlg panel" role="dialog" aria-modal="true" aria-labelledby="qt"><h2 id="qt">${practicing()?'CPU練習をやめますか？':'ゲームから退出しますか？'}</h2>
 <p class="mut">${practicing()?'今のゲームは終了して、タイトルに戻ります。':S.isHost?'あなたはホストなので、退出すると全員のゲームが終了します。':'退出すると、このゲームには戻れません。'}</p>
 <div class="row" style="justify-content:center"><button data-q="yes">${practicing()?'やめる':'退出する'}</button><button class="ghost" data-q="no">続ける</button></div></div>`;m.hidden=false;m.querySelector('[data-q=no]').focus()}
-function topBar(){return`<header class="top"><div class="rnd px">ラウンド ${S.round}</div><div class="tmr${secs()<=10?' warn':''}">${S.locked?'集計中':`残り <span id="tm">${secs()}</span> 秒`}</div>${amOut()?'':`<div class="gold px">${S.gold}G</div>`}<div class="pills">${pillsHTML(S.players)}</div>${quitBtn()}${S.raid?bossBar(S.raid):''}</header>`}
+function topBar(){return`<header class="top"><div class="rnd px">ラウンド ${S.round}</div><div class="tmr${secs()<=10?' warn':''}">${S.locked?'集計中':`残り <span id="tm">${secs()}</span> 秒`}</div>${amOut()?'':`<div class="gold px">${S.gold}G</div>${ck()==='junk'?'<span class="s8 s8t" title="ガララの効果：売値が8割">売値8割</span>':''}`}<div class="pills">${pillsHTML(S.players)}</div>${quitBtn()}${S.raid?bossBar(S.raid):''}</header>`}
 const bossBar=r=>`<div class="bossbar">${r.total>1?`<span class="tag ph">${r.stage}/${r.total}戦目</span>`:''}<b>${esc(r.name)}</b><span class="bb"><i style="width:${Math.max(0,r.hp/r.max*100)}%"></i></span><small>HP ${r.hp} / ${r.max}</small></div>`;
 const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
 function cardHTML(k,i){const d=ITEMS[k];return`<div class="cw"><button data-sx="${d.sx||''}" class="card r${rar(d)}${d.sx&&d.sx===S.strat?' sxm':''}${S.hold[i]?' held':''}${S.gold<priceOf(i)?' poor':''}${S.sel==='shop:'+i?' on':''}" data-act="buy" data-i="${i}"${S.locked?' disabled':''}><span class="shape" style="--w:${d.w};--h:${d.h}"><span class="it k-${d.k}">${artHTML({key:k})}</span></span><span class="cn">${d.n}</span><span class="price">${priceOf(i)<d.c?`<s>${d.c}</s> ${priceOf(i)}G`:d.c+'G'}</span><span class="rk r${rar(d)}">${TIER[rar(d)]}</span>${ck()==='gold'&&S.disc===i?'<span class="hold" style="background:#ffb36b">2割引</span>':''}${d.sx?`<span class="sxb">${STRATS[d.sx].n}向き</span>`:''}${S.hold[i]?'<span class="hold">取り置き</span>':''}</button><button class="holdbtn${S.hold[i]?' on':''}" data-act="hold" data-i="${i}" aria-pressed="${!!S.hold[i]}" aria-label="${S.hold[i]?'取り置きを解除':'取り置き'}" title="${S.hold[i]?'取り置きを解除':'取り置き（入れ替えや次のラウンドでも残す）'}"${S.locked?' disabled':''}>${PIN}</button></div>`}
@@ -1238,7 +1242,7 @@ function infoHTML(){
  if(S.locked)return`<p class="px big">集計中…</p><p class="mut">まもなくバトルが始まります</p>`;
  let h='';
  if(typeof S.sel==='string'&&S.sel.startsWith('shop:')){const i=+S.sel.slice(5),k=S.shop[i];if(k){const d=ITEMS[k];h=`${descHTML(k)}${soloRate(k)}<div class="row"><button data-act="buynow" data-i="${i}"${S.gold<priceOf(i)?' disabled':''}>${priceOf(i)}Gで買う</button><button class="ghost${S.hold[i]?' on':''}" data-act="hold" data-i="${i}">${S.hold[i]?'取り置き解除':'取り置き'}</button></div>`}}
- else{const f=findItem(S.sel);if(f){const d=ITEMS[f.it.key];h=`${descHTML(f.it.key,f.where==='bag'?synInfo(f.it):'倉庫にある間は戦闘に使われません')}${f.where==='bag'?rateHTML(S.bag,S.strat,f.it):soloRate(f.it.key)}<div class="row">${isSq(f.it.key)?'':'<button class="ghost sm" data-act="rot">回転</button>'}${f.where==='bag'?'<button class="ghost sm" data-act="stash">倉庫へ</button>':''}${ck()==='hammer'&&f.where==='bag'&&d.k==='wpn'?`<button class="ghost sm" data-act="sharpen"${f.it.sharp||S.gold<3?' disabled':''}>${f.it.sharp?'研ぎ済み':'研ぐ 3G'}</button>`:''}<button class="ghost sm" data-act="sell">売る +${sellOf(f.it.key)}G</button>${inRecipe(f.it.key)?`<button class="ghost sm${f.it.lock?' on':''}" data-act="lock">${f.it.lock?'合成ロック解除':'合成ロック'}</button>`:''}</div>`}}
+ else{const f=findItem(S.sel);if(f){const d=ITEMS[f.it.key];h=`${descHTML(f.it.key,f.where==='bag'?synInfo(f.it):'倉庫にある間は戦闘に使われません')}${f.where==='bag'?rateHTML(S.bag,S.strat,f.it):soloRate(f.it.key)}<div class="row">${isSq(f.it.key)?'':'<button class="ghost sm" data-act="rot">回転</button>'}${f.where==='bag'?'<button class="ghost sm" data-act="stash">倉庫へ</button>':''}${ck()==='hammer'&&f.where==='bag'&&d.k==='wpn'?`<button class="ghost sm" data-act="sharpen"${f.it.sharp||S.gold<3?' disabled':''}>${f.it.sharp?'研ぎ済み':'研ぐ 3G'}</button>`:''}<button class="ghost sm${ck()==='junk'?' sell8':''}" data-act="sell">売る +${sellOf(f.it.key)}G${ck()==='junk'?'<span class="s8">8割</span>':''}</button>${inRecipe(f.it.key)?`<button class="ghost sm${f.it.lock?' on':''}" data-act="lock">${f.it.lock?'合成ロック解除':'合成ロック'}</button>`:''}</div>`}}
  if(!h)h=`<p class="mut">カードをタップすると説明、もう一度タップで購入。カード右上の鍵ボタン（PCは右クリック）で取り置きすると、入れ替えや次のラウンドでも残ります。アイテムはドラッグで移動、タップで選んで回転・売却。選んだあとバッグの空きマスをタップしても置けます。</p>`;
  const hp=baseHp(S.round)+S.bag.reduce((s,o)=>s+(ITEMS[o.key].hp||0),0),wn=S.bag.filter(o=>ITEMS[o.key].k==='wpn').length;
  const BR=bagRates(S.bag,S.strat);
@@ -1271,8 +1275,7 @@ function vShop(){const me=S.players.find(p=>p.id===S.me);
  if(amOut())return vSpect();
  return`<div class="wrap">${topBar()}<div class="game">
 <section class="a-shop panel">${S.rule?`<div class="rulebox"><span class="px">今回のルール</span><b>${RULES[S.rule].n}</b><small>${RULES[S.rule].t}</small></div>`:''}${turnHTML()}${S.raid?`<p class="bossinfo">${S.raid.diff?`<span class="tag ph">難易度：${S.raid.diff}</span> `:''}<b>${esc(S.raid.name)}</b>：${BOSSES[S.raid.key].txt}</p>`:''}<div class="hd"><h2>ショップ</h2><span class="hdb"><button class="ghost sm" data-act="trade"${S.locked||S.pend?' disabled':''}>${S.pend?'返事待ち…':'トレード'}</button><button class="ghost sm" data-act="odds">出現率</button><button class="ghost sm" data-act="reroll"${S.gold<rrCost()||S.locked?' disabled':''}>入れ替え ${rrCost()}G</button></span></div><div class="shop">${S.shop.map((k,i)=>k?cardHTML(k,i):`<div class="card empty">${ck()==='junk'&&i===4?'閉店':'売り切れ'}</div>`).join('')}</div>${clerkHTML()}${stratHTML()}</section>
-<section class="a-bag"><div class="bag" id="bag">${(S.cpSet=new Set(craftPairs(S.bag).flatMap(([a,b])=>[a.uid,b.uid])),'')}${S.bag.map(it=>tileHTML(it,true)).join('')}${linksSVG(S.bag)}<div id="pv"></div></div><p class="legend"><i class="sy"></i>シナジー <i class="cr"></i>次のラウンドで合成</p><p class="legend">レア度：<span class="rk r1">ふつう</span><span class="rk r2">レア</span><span class="rk r3">伝説</span><span class="rk r4">合成限定</span></p></section>
-<section class="a-store"><div class="hd"><h3>倉庫 <small>${S.store.length}個</small></h3><span class="hdb"><button class="ghost sm" data-act="bagout"${S.locked||!S.bag.length?' disabled':''}>バッグを全部出す</button><button class="ghost sm" data-act="bagin"${S.locked||!S.store.length?' disabled':''}>倉庫から詰める</button></span></div><div class="store" id="store">${S.store.map(it=>tileHTML(it,false)).join('')}</div></section>
+<section class="a-bag"><div class="bag" id="bag">${(S.cpSet=new Set(craftPairs(S.bag).flatMap(([a,b])=>[a.uid,b.uid])),'')}${S.bag.map(it=>tileHTML(it,true)).join('')}${linksSVG(S.bag)}<div id="pv"></div></div><div class="a-store"><div class="hd"><h3>倉庫 <small>${S.store.length}個</small></h3><span class="hdb"><button class="ghost sm" data-act="bagout"${S.locked||!S.bag.length?' disabled':''}>バッグを全部出す</button><button class="ghost sm" data-act="bagin"${S.locked||!S.store.length?' disabled':''}>倉庫から詰める</button></span></div><div class="store" id="store">${S.store.map(it=>tileHTML(it,false)).join('')}</div></div><p class="legend"><i class="sy"></i>シナジー <i class="cr"></i>次のラウンドで合成</p><p class="legend">レア度：<span class="rk r1">ふつう</span><span class="rk r2">レア</span><span class="rk r3">伝説</span><span class="rk r4">合成限定</span></p></section>
 <section class="a-info panel">${infoHTML()}</section></div></div>`}
 
 // ---------- バトル観戦 ----------
