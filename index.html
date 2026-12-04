@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>バッグ・アリーナ v60</title>
+<title>バッグ・アリーナ v61</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -286,8 +286,9 @@ window.BGM_DATA={home:"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAA
 <script>
 {
 // バージョン：更新するたびにここを上げる。ホストと参加者で違うと入室できない
-const VERSION='v60',VERSION_DATE='2026-12-02';
-const GW=6,GH=4,MAXR=15,STORE=8;
+const VERSION='v61',VERSION_DATE='2026-12-02';
+// 倉庫は上限なし（念のため大きな値にしている）
+const GW=6,GH=4,MAXR=15,STORE=999;
 // バトルの再生速度（シミュレーション時間に対する倍率）
 const SPEEDS=[[0.5,'ゆっくり'],[0.75,'ふつう'],[1.5,'はやい']],SPEED_DEF=0.75;
 // レイドのボス。hp は1人あたり（人数ぶん掛ける）。dmg は1ラウンドごとに+15%（第2形態でさらに×1.25、攻撃間隔×0.75）
@@ -804,6 +805,7 @@ const bgmSync=()=>{const scr=S.screen;BGM.tempo(116);
 
 // 更新情報（タイトル画面の「更新情報」ボタン）。新しい版を上に足していく
 const PATCH=[
+ {v:'v61',d:'2026-12-04',sec:[['🎒 バッグ整理',['倉庫の上限（8個）をなくしました','倉庫に「バッグを全部出す」「倉庫から詰める」ボタンを追加。配置を組み直したいときに便利です']]]},
  {v:'v60',d:'2026-12-03',sec:[['🛒 店員フェーズ',['ゲームの最初に、ショップより先に店員を選ぶ時間（30秒）を追加。全員が決定すると、すぐにショップが始まります','時間内に決めなかった人は、ランダムで店員が決まります']]]},
  {v:'v59',d:'2026-12-02',sec:[
   ['🏅 コレクション',['勝利数や特別な条件で、名前の横に出るアイコンと称号が手に入るように（全14種）。タイトル画面の「コレクション」から選べます','ゲームの強さには影響しない、見た目だけのごほうびです。CPU練習の勝利もカウントされます']],
@@ -1270,7 +1272,7 @@ function vShop(){const me=S.players.find(p=>p.id===S.me);
  return`<div class="wrap">${topBar()}<div class="game">
 <section class="a-shop panel">${S.rule?`<div class="rulebox"><span class="px">今回のルール</span><b>${RULES[S.rule].n}</b><small>${RULES[S.rule].t}</small></div>`:''}${turnHTML()}${S.raid?`<p class="bossinfo">${S.raid.diff?`<span class="tag ph">難易度：${S.raid.diff}</span> `:''}<b>${esc(S.raid.name)}</b>：${BOSSES[S.raid.key].txt}</p>`:''}<div class="hd"><h2>ショップ</h2><span class="hdb"><button class="ghost sm" data-act="trade"${S.locked||S.pend?' disabled':''}>${S.pend?'返事待ち…':'トレード'}</button><button class="ghost sm" data-act="odds">出現率</button><button class="ghost sm" data-act="reroll"${S.gold<rrCost()||S.locked?' disabled':''}>入れ替え ${rrCost()}G</button></span></div><div class="shop">${S.shop.map((k,i)=>k?cardHTML(k,i):`<div class="card empty">${ck()==='junk'&&i===4?'閉店':'売り切れ'}</div>`).join('')}</div>${clerkHTML()}${stratHTML()}</section>
 <section class="a-bag"><div class="bag" id="bag">${(S.cpSet=new Set(craftPairs(S.bag).flatMap(([a,b])=>[a.uid,b.uid])),'')}${S.bag.map(it=>tileHTML(it,true)).join('')}${linksSVG(S.bag)}<div id="pv"></div></div><p class="legend"><i class="sy"></i>シナジー <i class="cr"></i>次のラウンドで合成</p><p class="legend">レア度：<span class="rk r1">ふつう</span><span class="rk r2">レア</span><span class="rk r3">伝説</span><span class="rk r4">合成限定</span></p></section>
-<section class="a-store"><div class="hd"><h3>倉庫 <small>${S.store.length}/${STORE}</small></h3></div><div class="store" id="store">${S.store.map(it=>tileHTML(it,false)).join('')}</div></section>
+<section class="a-store"><div class="hd"><h3>倉庫 <small>${S.store.length}個</small></h3><span class="hdb"><button class="ghost sm" data-act="bagout"${S.locked||!S.bag.length?' disabled':''}>バッグを全部出す</button><button class="ghost sm" data-act="bagin"${S.locked||!S.store.length?' disabled':''}>倉庫から詰める</button></span></div><div class="store" id="store">${S.store.map(it=>tileHTML(it,false)).join('')}</div></section>
 <section class="a-info panel">${infoHTML()}</section></div></div>`}
 
 // ---------- バトル観戦 ----------
@@ -1573,6 +1575,8 @@ function act(a,b){switch(a){
  case 'dex':openDex();break;
  case 'odds':openOdds();break;
  case 'trade':openTrade();break;
+ case 'bagout':if(!S.locked&&S.bag.length){const n=S.bag.length;S.store.push(...S.bag);S.bag=[];S.sel=null;sfx('place');toast(n+'個を倉庫に出しました');render()}break;
+ case 'bagin':if(!S.locked&&S.store.length){const keep=[];let n=0;for(const it of [...S.store].sort((a,b)=>{const A=ITEMS[a.key],B=ITEMS[b.key];return B.w*B.h-A.w*A.h}))if(autoPlace(S.bag,it))n++;else keep.push(it);S.store=keep;S.sel=null;sfx('place');toast(n?n+'個をバッグに詰めました'+(keep.length?'（'+keep.length+'個は入りきらず倉庫に残っています）':''):'バッグに空きがありません');render()}break;
  case 'patch':openPatch();break;
  case 'coll':openColl();break;
  case 'turn':send({t:'turn',v:b.dataset.v==='1'});break;
