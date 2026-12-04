@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>バッグ・アリーナ v59</title>
+<title>バッグ・アリーナ v60</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -186,6 +186,8 @@ button.on{outline:2px solid var(--acc)}
 .shp{position:absolute;left:2px;top:2px;z-index:4;font-size:10px;font-weight:800;line-height:1;padding:2px 3px;border-radius:4px;background:#d9e6ee;color:#1b2a33;pointer-events:none}
 .price s{color:var(--mut);font-size:12px}
 .strat .hd{flex-wrap:wrap;gap:2px 8px}
+.clerkph{max-width:640px;margin:0 auto;display:grid;gap:10px}.clerkph h2{font-size:22px}.ckgrid.big .ckimg{max-width:120px}.ckgrid.big .ckcard{font-size:13px}
+.ckpick{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:12px;background:#0003}.ckpick h3{margin:0 0 4px}.ckpick p{margin:0}
 .ttl{font-size:11px;font-weight:700;color:#d9c2ff;background:#3b1d5a;border-radius:999px;padding:1px 7px;vertical-align:1px;white-space:nowrap}.myic{font-size:18px}
 .icgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}.icb{display:grid;justify-items:center;gap:2px;min-height:0;padding:8px 2px;background:var(--pn2);color:var(--ink);box-shadow:none;border:2px solid transparent;font-size:10px;font-weight:700;line-height:1.25}.icb span{font-size:26px}.icb.on{border-color:var(--acc);background:#3a3218}.icb:disabled{opacity:.55}
 .rulebox{display:grid;gap:2px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:linear-gradient(120deg,#3b1d5a,#1d3a4a);border:2px solid #b993ec;box-shadow:0 0 14px #b993ec44}.rulebox .px{font-size:12px;color:#d9c2ff}.rulebox b{font-size:18px;color:#fff}.rulebox small{color:#e8dcff}
@@ -284,7 +286,7 @@ window.BGM_DATA={home:"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAA
 <script>
 {
 // バージョン：更新するたびにここを上げる。ホストと参加者で違うと入室できない
-const VERSION='v59',VERSION_DATE='2026-12-02';
+const VERSION='v60',VERSION_DATE='2026-12-02';
 const GW=6,GH=4,MAXR=15,STORE=8;
 // バトルの再生速度（シミュレーション時間に対する倍率）
 const SPEEDS=[[0.5,'ゆっくり'],[0.75,'ふつう'],[1.5,'はやい']],SPEED_DEF=0.75;
@@ -802,6 +804,7 @@ const bgmSync=()=>{const scr=S.screen;BGM.tempo(116);
 
 // 更新情報（タイトル画面の「更新情報」ボタン）。新しい版を上に足していく
 const PATCH=[
+ {v:'v60',d:'2026-12-03',sec:[['🛒 店員フェーズ',['ゲームの最初に、ショップより先に店員を選ぶ時間（30秒）を追加。全員が決定すると、すぐにショップが始まります','時間内に決めなかった人は、ランダムで店員が決まります']]]},
  {v:'v59',d:'2026-12-02',sec:[
   ['🏅 コレクション',['勝利数や特別な条件で、名前の横に出るアイコンと称号が手に入るように（全14種）。タイトル画面の「コレクション」から選べます','ゲームの強さには影響しない、見た目だけのごほうびです。CPU練習の勝利もカウントされます']],
   ['🎵 BGM',['タイトル画面と部屋の待合画面に、新しいホームBGMを追加']],
@@ -885,7 +888,7 @@ const H={players:[],phase:'lobby',round:0,timer:0,shopTime:60,speed:SPEED_DEF};
 // ---------- 通信 ----------
 function send(m){if(S.isHost)hostHandle(S.me,m);else if(hostConn&&hostConn.open)hostConn.send(m)}
 function broadcast(m){for(const id in conns){const c=conns[id];if(c.open)c.send(m)}setTimeout(()=>onMsg(m))}
-const pub=()=>H.players.map(p=>({id:p.id,name:p.name,lives:Math.max(0,p.lives),bot:!!p.bot,rd:!!p.ready,ic:p.ic,tl:p.tl,turned:!!p.turned,ct:!!p.ct,rc:p.rc||false}));
+const pub=()=>H.players.map(p=>({id:p.id,name:p.name,lives:Math.max(0,p.lives),bot:!!p.bot,rd:!!p.ready,ck:!!p.cok,ic:p.ic,tl:p.tl,turned:!!p.turned,ct:!!p.ct,rc:p.rc||false}));
 // 改心：ボス陣営の人が勇者に戻れる。ボスが1体倒れたとき、または自分が復活しきれず倒されたときにチャンスが来る
 function offerReturn(p,why){if(!p.turned)return;if(p.bot){if(Math.random()<.5){backToHero(p)}return}p.rc=why||true}
 function backToHero(p){p.turned=false;p.rc=false;p.lives=Math.max(p.lives,2);broadcast({t:'toast',msg:p.name+' が勇者に戻った！'})}
@@ -919,7 +922,11 @@ function hStart(){H.growth={};const n=H.players.length;H.players.forEach(p=>{p.l
  if(H.mode==='raid'){const ks=Object.keys(BOSSES);H.bossKey=Object.hasOwn(BOSSES,H.bossPick)?H.bossPick:ks[Math.floor(Math.random()*ks.length)];
   const rest=ks.filter(k=>k!==H.bossKey).sort(()=>Math.random()-.5);H.chain=[H.bossKey,...rest];H.stage=0;H.tre={};setBoss();
   H.raidStats={};H.players.forEach(p=>H.raidStats[p.id]={dmg:0,taken:0,heal:0,deaths:0})}
- hShop()}
+ hClerk()}
+// 店員フェーズ：ゲームの最初に、ショップより先に店員を選ぶ。全員が決定するか時間切れでショップへ
+const CLERK_TIME=30;
+function hClerk(){clearTimeout(H.timer);H.phase='clerk';H.players.forEach(p=>{p.cok=!!p.bot});const dur=CLERK_TIME*1000;
+ broadcast({t:'clerk',dur,players:pub()});H.timer=setTimeout(hShop,dur+400)}
 function hShop(){clearTimeout(H.timer);H.phase='shop';if(H.mode==='chaos'){const ks=Object.keys(RULES).filter(k=>k!==H.rule);H.rule=ks[Math.floor(Math.random()*ks.length)]}else H.rule=null;H.players.forEach(p=>{p.ready=false;p.got=false;if(p.bot&&inGame(p))botTurn(p,H.round)});
  H.players.forEach(p=>{p.peek=p.bot&&p.lives>0?{gold:p.bs.gold,shop:[],bag:p.bag,strat:p.strat||'none'}:null});
  const dur=H.shopTime*1000;broadcast({t:'shop',round:H.round,dur,players:pub(),raid:raidPub(),rule:H.rule});H.timer=setTimeout(hCollect,dur+400);setTimeout(hPeek,600)}
@@ -990,6 +997,7 @@ function hostHandle(id,m){const p=H.players.find(q=>q.id===id);if(!p||!m)return;
   if(!H.early&&need.every(q=>q.watched)){H.early=true;clearTimeout(H.timer);H.timer=setTimeout(H.next,400)}}
  else if(m.t==='peek'&&H.phase==='shop'&&p.lives>0){p.peek={gold:Math.max(0,m.gold|0),shop:(Array.isArray(m.shop)?m.shop:[]).slice(0,5).map(k=>Object.hasOwn(ITEMS,k)?k:null),bag:cleanBag(m.bag),store:cleanList(m.store),strat:okStrat(String(m.strat||'none'),true)};hPeekSoon()}
  else if(m.t==='ret'&&H.phase==='shop'&&p.rc&&p.turned){if(m.v)backToHero(p);else p.rc=false;broadcast({t:'status',players:pub()})}
+ else if(m.t==='clerkok'&&H.phase==='clerk'){p.cok=true;broadcast({t:'status',players:pub()});if(humans().every(q=>q.cok)){clearTimeout(H.timer);H.timer=setTimeout(hShop,500)}}
  else if(m.t==='turn'&&H.phase==='shop'&&p.ct){p.ct=false;p.turned=!!m.v;if(p.turned)broadcast({t:'toast',msg:p.name+' がボス陣営に寝返った！'});broadcast({t:'status',players:pub()})}
  else if(m.t==='inv'&&H.phase==='shop'){const data={};H.players.forEach(q=>{if(q.lives>0&&q!==p){const v=invOf(q);if(v)data[q.id]={...v,name:q.name}}});toP(p.id,{t:'inv',data})}
  else if(m.t==='offer'&&H.phase==='shop')hOffer(p,m)
@@ -1033,6 +1041,7 @@ function leave(keep){clearTimeout(H.timer);H.phase='lobby';H.players=[];H.shopTi
 function onMsg(m){if(!m)return;switch(m.t){
  case 'welcome':S.me=m.id;break;
  case 'lobby':Object.assign(S,{players:m.players,code:m.code,shopTime:m.shopTime,speed:m.speed||SPEED_DEF,mode:m.mode||'pvp',lobbyBoss:m.boss||'random',lobbyDiff:m.diff||'normal',screen:'lobby'});render();break;
+ case 'clerk':Object.assign(S,{players:m.players,screen:'clerk',clerk:null,clerkNow:null,prophecy:null,cok:false,timerEnd:Date.now()+m.dur,round:0});B=null;render();break;
  case 'shop':startShop(m);break;
  case 'toast':toast(m.msg);sfx('dead');break;
  case 'inv':S.inv=m.data;if(S.tr&&!$('#modal').hidden&&$('#modal .trade'))drawTrade();break;
@@ -1041,7 +1050,7 @@ function onMsg(m){if(!m)return;switch(m.t){
  case 'tdone':trInDone(m);break;
  case 'tfail':trInFail(m);break;
  case 'peeks':S.peeks=m.data;if(S.screen==='shop'&&amOut())render();break;
- case 'status':{const was=meP();S.players=m.players;const now=meP();if(S.screen==='shop'){if(!was.turned&&now.turned&&!S.locked){const tk=Object.keys(ITEMS).filter(k=>ITEMS[k].tr);let n=0;for(let i=0;i<S.shop.length&&n<2;i++)if(!S.hold[i]){S.shop[i]=tk[Math.floor(Math.random()*tk.length)];n++}toast('ショップにボス陣営限定アイテムが並んだ！')}
+ case 'status':{if(S.screen==='clerk'){S.players=m.players;render();break}const was=meP();S.players=m.players;const now=meP();if(S.screen==='shop'){if(!was.turned&&now.turned&&!S.locked){const tk=Object.keys(ITEMS).filter(k=>ITEMS[k].tr);let n=0;for(let i=0;i<S.shop.length&&n<2;i++)if(!S.hold[i]){S.shop[i]=tk[Math.floor(Math.random()*tk.length)];n++}toast('ショップにボス陣営限定アイテムが並んだ！')}
   if(was.turned&&!now.turned)S.shop=S.shop.map(k=>k&&ITEMS[k].tr?null:k);
   if(was.ct!==now.ct||was.turned!==now.turned||was.rc!==now.rc)render();else{const h=$('.top');if(h)h.outerHTML=topBar()}}break}
  case 'collect':trRestore();trInFail();if(!$('#modal').hidden&&$('#modal .trade'))$('#modal').hidden=true;S.locked=true;S.sel=null;send({t:'build',strat:S.strat,bag:S.bag.map(({uid,key,x,y,r,lock,sharp})=>({uid,key,x,y,r,lock:!!lock,sharp:sharp?2:0}))});if(S.screen==='shop')render();break;
@@ -1058,7 +1067,8 @@ const keepHeld=fresh=>fresh.map((k,i)=>S.hold[i]&&S.shop[i]?S.shop[i]:k);
 function startShop(m){S.players=m.players;S.round=m.round;S.raid=m.raid||null;S.rule=m.rule||null;S.mode=m.raid?'raid':m.rule?'chaos':'pvp';S.overRaid=null;
  let made=[],bonus=0;S.bag.forEach(o=>delete o.sharp);S.store.forEach(o=>delete o.sharp);
  if(m.round===1)gsStart();{const me=meP();if(S.gs&&me.lives>0)S.gs.minL=Math.min(S.gs.minL,me.lives)}
- if(m.round===1){S.clerk=null;S.clerkNow=null;S.prophecy=null;S.pend=null;S.inOffer=null;S.gold=12;S.bag=[];S.store=[];S.growMsg=[];S.shop=[];S.hold=[];S.strat='none';S.bonus=0}else{made=craft(S.bag,S.store);S.gold+=income(S.bag);bonus=S.bonus;S.gold+=bonus;S.bonus=0}const treG=m.round===1?0:S.treG||0;S.treG=0;S.gold+=treG;
+ if(m.round===1&&!S.clerk){const ks=Object.keys(CLERKS);S.clerk=ks[Math.floor(Math.random()*ks.length)];setTimeout(()=>toast('店員が決まらなかったので「'+CLERKS[S.clerk].n+'」になりました'),600)}
+ if(m.round===1){S.pend=null;S.inOffer=null;S.gold=12;S.bag=[];S.store=[];S.growMsg=[];S.shop=[];S.hold=[];S.strat='none';S.bonus=0}else{made=craft(S.bag,S.store);S.gold+=income(S.bag);bonus=S.bonus;S.gold+=bonus;S.bonus=0}const treG=m.round===1?0:S.treG||0;S.treG=0;S.gold+=treG;
  S.strat=okStrat(S.strat,big());
  if(S.clerk==='lulu')S.clerkNow=CK5[Math.floor(Math.random()*CK5.length)];
  if(S.rule==='bonus')S.gold+=10;if(S.rule==='nostrat')S.strat='none';
@@ -1097,7 +1107,7 @@ function luckyBag(){if(S.locked||ck()!=='dice')return;if(S.gold<5)return toast('
 function sharpen(){const f=findItem(S.sel);if(!f||S.locked||ck()!=='hammer'||ITEMS[f.it.key].k!=='wpn'||f.it.sharp)return;if(S.gold<3)return toast('ゴールドが足りません');
  if(S.bag.some(o=>o.sharp))return toast('研げるのは1ラウンドに1つまでです');S.gold-=3;f.it.sharp=2;sfx('craft');toast(ITEMS[f.it.key].n+'を研ぎました（このラウンド ダメージ+2）');render()}
 function clerkHTML(){const c=S.clerk&&CLERKS[S.clerk],now=ck();
- if(S.round===1&&!S.locked)return`<div class="strat clerk"><div class="hd"><b>店員を選ぶ</b><small>ラウンド1のうちに決めてください（あとから変更できません）</small></div><div class="ckgrid">${Object.entries(CLERKS).map(([k,v])=>`<button class="ckcard${S.clerk===k?' on':''}" data-act="clerk" data-k="${k}">${ckImg(k,'ckimg')}<span>${v.n}</span></button>`).join('')}</div><p class="mut">${c?c.txt:'店員を選ぶと、自分のショップだけに特別な効果がつきます。'}</p>${now==='mira'&&S.prophecy?`<p class="bonus">ミラの予言：次のラウンドに「${ITEMS[S.prophecy].n}」が並ぶ</p>`:''}${now==='dice'?'<div class="row"><button class="ghost sm" data-act="lucky"'+(S.gold<5?' disabled':'')+'>福袋を買う 5G</button></div>':''}</div>`;
+ if(false)return`<div class="strat clerk"><div class="hd"><b>店員を選ぶ</b><small>ラウンド1のうちに決めてください（あとから変更できません）</small></div><div class="ckgrid">${Object.entries(CLERKS).map(([k,v])=>`<button class="ckcard${S.clerk===k?' on':''}" data-act="clerk" data-k="${k}">${ckImg(k,'ckimg')}<span>${v.n}</span></button>`).join('')}</div><p class="mut">${c?c.txt:'店員を選ぶと、自分のショップだけに特別な効果がつきます。'}</p>${now==='mira'&&S.prophecy?`<p class="bonus">ミラの予言：次のラウンドに「${ITEMS[S.prophecy].n}」が並ぶ</p>`:''}${now==='dice'?'<div class="row"><button class="ghost sm" data-act="lucky"'+(S.gold<5?' disabled':'')+'>福袋を買う 5G</button></div>':''}</div>`;
  if(!c)return'';
  return`<div class="strat clerk ckon">${ckImg(S.clerk==='lulu'?'lulu':S.clerk,'ckface')}<div class="ckbody"><div class="hd"><b>店員：${c.n}</b>${S.clerk==='lulu'&&now?`<small>今日は「${CLERKS[now].n}」の能力</small>`:''}</div><p class="mut">${CLERKS[now]?CLERKS[now].txt:c.txt}</p>
  ${now==='mira'&&S.prophecy?`<p class="bonus">ミラの予言：次のラウンドに「${ITEMS[S.prophecy].n}」が並ぶ</p>`:''}${now==='dice'?`<div class="row"><button class="ghost sm" data-act="lucky"${S.gold<5||S.locked?' disabled':''}>福袋を買う 5G</button></div>`:''}</div></div>`}
@@ -1248,6 +1258,13 @@ function turnHTML(){const me=meP();
  if(me.ct&&!S.locked)return`<div class="turnask"><h3>誤爆で倒されたあなたに、ボスがささやく…</h3><p>「仲間に斬られたのだろう？ こちら側へ来い」</p><p class="mut">寝返ると、このラウンドからボスと一緒に勇者たちを攻撃します。ボス陣営ではライフは減りません。さらに「闇の加護」でHP1.6倍・受けるダメージ25%減・狙われにくくなり、1戦に1回、倒れても5秒後に半分のHPで復活します。勇者が全滅するか、時間切れまでボスが生き残ればあなたの勝ち。ボスが全部倒されると負けです。${me.lives<=0?'<br><b>あなたはもうライフがありません。寝返らないとここで脱落です。</b>':''}</p><div class="row"><button data-act="turn" data-v="1">ボス陣営に寝返る</button><button class="ghost" data-act="turn" data-v="0">${me.lives<=0?'脱落する':'仲間に残る'}</button></div></div>`;
  if(me.rc&&me.turned&&!S.locked)return`<div class="turnask light"><h3>光の誘い</h3><p>${me.rc==='boss'?'ボスが倒れ、闇の力が弱まった。仲間の声が聞こえる…':'倒れたあなたの耳に、仲間の声が届く…'}「戻ってこい！」</p><p class="mut">勇者に戻ると、ボスと戦う側になります。ライフが2未満なら2まで戻ります。ボス陣営限定アイテムは効果がなくなります（売ることはできます）。</p><div class="row"><button data-act="ret" data-v="1">勇者に戻る</button><button class="ghost" data-act="ret" data-v="0">ボス陣営に残る</button></div></div>`;
  if(me.turned)return`<p class="turnon">あなたは<b>ボス陣営</b>です。勇者たちを倒しましょう（味方はボスと、ほかの寝返り者）</p>`;return''}
+function vClerk(){const c=S.clerk&&CLERKS[S.clerk],ready=S.players.filter(p=>!p.bot);
+ return`<div class="wrap"><header class="top"><div class="rnd px">店員えらび</div><div class="tmr${secs()<=10?' warn':''}">残り <span id="tm">${secs()}</span> 秒</div><div class="pills">${pillsHTML(S.players)}</div>${quitBtn()}</header>
+ <div class="panel clerkph"><h2>今回のゲームでお世話になる店員を選ぼう</h2><p class="mut">店員はこのゲームのあいだずっと変わりません。効果は自分のショップだけにつきます。時間内に決めないと、ランダムで決まります。</p>
+ <div class="ckgrid big">${Object.entries(CLERKS).map(([k,v])=>`<button class="ckcard${S.clerk===k?' on':''}" data-act="clerk" data-k="${k}"${S.cok?' disabled':''}>${ckImg(k,'ckimg')}<span>${v.n}</span></button>`).join('')}</div>
+ ${c?`<div class="ckpick">${ckImg(S.clerk,'ckface')}<div><h3>${c.n}</h3><p>${c.txt}</p></div></div>`:'<p class="mut">店員をタップすると、効果が表示されます。</p>'}
+ <button class="readybtn${S.cok?' on':''}" data-act="clerkok"${!c||S.cok?' disabled':''}>${S.cok?'決定しました！ ほかのプレイヤーを待っています…':c?c.n+'に決める':'店員を選んでください'}</button>
+ ${S.cok&&ready.length>1?`<p class="mut">${ready.map(p=>esc(p.name)+(p.ck?' ✓':' …')).join('　')}</p>`:''}</div></div>`}
 function vShop(){const me=S.players.find(p=>p.id===S.me);
  if(amOut())return vSpect();
  return`<div class="wrap">${topBar()}<div class="game">
@@ -1524,7 +1541,7 @@ function trInDone(x){const m=S.inOffer;if(!m||m.oid!==x.oid)return;S.inOffer=nul
 function trInFail(x){const m=S.inOffer;if(!m||(x&&m.oid!==x.oid))return;S.inOffer=null;if(m.esc){giveBack(m.esc.want);S.gold+=m.esc.gold}if(S.screen==='shop'&&!S.locked)render()}
 function sendPeek(){if(sendPeek.t)return;sendPeek.t=setTimeout(()=>{sendPeek.t=0;if(S.screen!=='shop'||S.locked||amOut())return;send({t:'peek',gold:S.gold,shop:S.shop,strat:S.strat,bag:S.bag.map(({uid,key,x,y,r,lock})=>({uid,key,x,y,r,lock:!!lock})),store:S.store.map(({uid,key})=>({uid,key}))})},300)}
 function render(){if(D){D.ghost&&D.ghost.remove();D=null}if(S.screen==='shop'&&!S.locked&&!amOut())sendPeek();
- $('#app').innerHTML={title:vTitle,wait:vWait,lobby:vLobby,shop:vShop,battle:vBattle,over:vOver}[S.screen]();
+ $('#app').innerHTML={title:vTitle,wait:vWait,lobby:vLobby,clerk:vClerk,shop:vShop,battle:vBattle,over:vOver}[S.screen]();
  if(S.screen==='battle')syncView();bgmSync()}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.tm);toast.tm=setTimeout(()=>el.classList.remove('on'),1800)}
 
@@ -1560,7 +1577,8 @@ function act(a,b){switch(a){
  case 'coll':openColl();break;
  case 'turn':send({t:'turn',v:b.dataset.v==='1'});break;
  case 'ret':send({t:'ret',v:b.dataset.v==='1'});break;
- case 'clerk':if(S.round===1&&!S.locked){S.clerk=b.dataset.k;S.clerkNow=S.clerk==='lulu'?CK5[Math.floor(Math.random()*CK5.length)]:null;if(ck()!=='junk'&&S.junkHid&&!S.shop[4]){S.shop[4]=S.junkHid;S.junkHid=null}S.disc=-1;S.prophecy=ck()==='mira'?rollShop(2,big(),Math.random,S.mode==='raid',luckOf(S.bag))[0]:null;clerkRoll();sfx('place');render()}break;
+ case 'clerk':if(S.screen==='clerk'&&!S.cok){S.clerk=b.dataset.k;S.clerkNow=null;sfx('place');render()}break;
+ case 'clerkok':if(S.screen==='clerk'&&S.clerk&&!S.cok){S.cok=true;S.prophecy=null;sfx('ready');send({t:'clerkok'});render()}break;
  case 'lucky':luckyBag();break;
  case 'sharpen':sharpen();break;
  case 'peek':S.peekSel=b.dataset.id;S.peekItem=null;render();break;
@@ -1625,7 +1643,7 @@ app.addEventListener('pointercancel',e=>{if(D&&e.pointerId===D.pid){D.ghost&&D.g
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||(e.key!=='r'&&e.key!=='R'))return;
  if(D&&D.drag)rotGhost()
  else if(S.screen==='shop'&&S.sel)rot()});
-setInterval(()=>{if(S.screen!=='shop'||S.locked)return;const el=$('#tm');if(!el)return;const s=secs();if(s<=5&&s>0&&s!==S.lastTick){S.lastTick=s;sfx('tick')}el.textContent=s;el.parentElement.classList.toggle('warn',s<=10)},250);
+setInterval(()=>{if((S.screen!=='shop'&&S.screen!=='clerk')||S.locked)return;const el=$('#tm');if(!el)return;const s=secs();if(s<=5&&s>0&&s!==S.lastTick){S.lastTick=s;sfx('tick')}el.textContent=s;el.parentElement.classList.toggle('warn',s<=10)},250);
 $('#modal').addEventListener('click',e=>{const cb=e.target.closest('[data-col]');if(cb&&!cb.disabled){REC[cb.dataset.col]=cb.dataset.id;saveRec();sfx('place');openColl();if(S.screen==='title')render();return}const tb=e.target.closest('[data-tr]');if(tb&&!tb.disabled)return trAct(tb);if(S.inOffer&&e.target.id==='modal')return;const dx=e.target.closest('[data-dex]');if(dx)return openDex(dx.dataset.dex);const q=e.target.closest('[data-q]');if(!q&&e.target.id!=='modal')return;$('#modal').hidden=true;if(q&&q.dataset.q==='yes')leave()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)$('#modal').hidden=true});
 $('#verTag').textContent=VERSION;
